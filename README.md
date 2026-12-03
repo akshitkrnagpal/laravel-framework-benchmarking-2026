@@ -2,7 +2,7 @@
 
 See the original [blog post](https://laravel.com/blog/laravel-rust-benchmark).
 
-Six implementations of the same small JSON API, built for the Laravel Cloud
+Seven implementations of the same small JSON API, built for the Laravel Cloud
 framework benchmarks. Each uses MySQL and exposes `GET /api/v1/chirps` for a
 paginated feed and `GET /api/v1/chirps/{id}` for a single chirp.
 
@@ -11,6 +11,7 @@ paginated feed and `GET /api/v1/chirps/{id}` for a single chirp.
 | --- | --- |
 | [Laravel Rust](laravel-rust/) | Rust with Laravel Rust 0.1.0 and its built-in MySQL support. |
 | [Laravel PHP](laravel-php/) | Laravel 13 with Eloquent, served by Octane on FrankenPHP. |
+| [Laravel Go](laravel-go/) | Go 1.27.4 with Laravel Go 0.1.1 and its built-in MySQL support. |
 | [Beego](beego-go/) | Go with Beego 2, Beego ORM, and `go-sql-driver/mysql`. |
 | [Django](django-drf/) | Python with Django 5.2, Django REST Framework, and `mysqlclient`, served by Gunicorn. |
 | [Rails](rails/) | Ruby with Rails 8.1, Active Record, `mysql2`, and Kaminari for pagination, served by Puma. |
@@ -35,7 +36,7 @@ Use these resources in [Laravel Cloud](https://laravel.com/cloud/docs) in
 | --- | --- |
 | Each app | One fixed Pro replica, **1 vCPU / 4 GiB** (`pro.m-1vcpu-4gb`) |
 | Each app's database | Its own dedicated **MySQL 8.4 Pro 4 GiB** cluster with **5 GiB** of storage, in the same region |
-| Load generator | A separate **2 vCPU / 8 GiB** instance (`pro.m-2vcpu-8gb`), in the same region; the original generator ran on Linux arm64 |
+| Load generator | A separate **2 vCPU / 8 GiB** instance (`pro.m-2vcpu-8gb`), in the same region, running Linux arm64 |
 
 
 Create one Cloud application per implementation you want to test. Select
@@ -52,6 +53,7 @@ environment settings. The Rust buildpack puts both Rust binaries on `PATH`.
 | --- | --- | --- | --- |
 | `laravel-rust` | `cargo build --release --locked` | `chirper-laravel-rust migrate --force` | `chirper-laravel-rust serve` |
 | `laravel-php` | `composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction && php artisan config:cache && php artisan route:cache` | `php artisan migrate --force` | No custom start command |
+| `laravel-go` | `CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o app .` | `./app migrate --force` | `./app` |
 | `beego-go` | `sh scripts/cloud-build.sh` | `sh scripts/cloud-migrate.sh` | `./app` |
 | `django-drf` | `python manage.py collectstatic --noinput` | `python manage.py migrate --noinput` | `gunicorn config.wsgi:application --bind "[::]:$PORT" --workers 2 --worker-class sync --threads 1 --access-logfile - --error-logfile -` |
 | `rails` | `bundle install` | `bundle exec bin/rails db:prepare db:seed` | `bundle exec puma -C config/puma.rb` |
@@ -69,6 +71,7 @@ Set the following under **General Settings → Custom environment variables**:
 | --- | --- |
 | Laravel Rust | `APP_ENV=production`, `APP_DEBUG=false`, `DB_CONNECTION=mysql`, `LOG_CHANNEL=stderr`, `LOG_LEVEL=warning`, `DB_MAX_CONNECTIONS=20`, and a valid `APP_KEY` |
 | Laravel PHP | `APP_ENV=production`, `APP_DEBUG=false`, `DB_CONNECTION=mysql`, `LOG_CHANNEL=stderr`, `LOG_LEVEL=warning`, `OCTANE_SERVER=frankenphp`, `OCTANE_WORKERS=4`, `BENCHMARK_CPU_PROFILE=false` |
+| Laravel Go | `APP_ENV=production`, `APP_DEBUG=false`, `DB_MAX_CONNECTIONS=40`; leave `GOMAXPROCS`, `GOGC`, and `GOMEMLIMIT` unset |
 | Beego | `GO_FULL_IMAGE=true` (Bee needs Go at deploy time), `DB_MAX_CONNECTIONS=10`, `GOGC=100` |
 | Django | `DJANGO_SETTINGS_MODULE=config.settings`, `DEBUG=false`, `CC=gcc` |
 | Rails | `RAILS_ENV=production`, `RACK_ENV=production`, `WEB_CONCURRENCY=0`, `RAILS_MAX_THREADS=3`, and `APP_URL` set to the public HTTPS origin |
@@ -80,7 +83,10 @@ For Django, confirm `DATABASE_URL` points to that MySQL database. Use Cloud's
 injected `SECRET_KEY` and `ALLOWED_HOSTS` for Django and `SECRET_KEY_BASE` for
 Rails. For Laravel Rust, generate a key once with
 `printf 'base64:%s\n' "$(openssl rand -base64 32)"` and save it as `APP_KEY`.
-Set `APP_URL` to the app's public HTTPS origin.
+Set `APP_URL` to the app's public HTTPS origin. For Laravel Go, select the
+native Laravel Go runtime and keep Cloud's generated `APP_KEY` and injected
+MySQL `DATABASE_URL`. The benchmark used Go 1.27.4 on Linux arm64. The binary
+uses Cloud's listen address and port automatically.
 
 Deploy each configured environment and wait for Cloud to mark its deployment
 successful.
@@ -249,8 +255,8 @@ and their dedicated MySQL clusters in Laravel Cloud.
 
 ### Cold builds on Laravel Cloud
 
-We measured 100 first deployments for each of the six frameworks in Canada
-Central, for 600 builds total. Each trial used a fresh Cloud environment and
+We measured 100 first deployments for each of the seven frameworks in Canada
+Central, for 700 builds total. Each trial used a fresh Cloud environment and
 its own MySQL database. Build the same fixed revision for each trial using the
 Cloud build commands above. Verify the deployment succeeded before counting
 it, save the logs, and remove the trial resources.
@@ -262,26 +268,28 @@ and maximum of the 100 successful trials for each framework.
 
 ### Clean and incremental builds on macOS
 
-We ran 100 pairs for each of the three compiled apps: Beego, Rocket, and
-Laravel Rust. The machine was an Apple M4 Pro with 24 GB of memory, running
-Go 1.27.4 and Rust 1.99.1 natively on arm64. The `incremental-builds` branch
-contains the exact edit from the benchmark: it adds a `GET /foo` route that
-returns HTTP 200 in each of the six apps. Only the three compiled apps were
-timed locally. Its parent commit is the unchanged baseline.
+We ran 100 pairs for each of the four compiled apps: Laravel Go, Beego,
+Rocket, and Laravel Rust. The machine was an Apple M4 Pro with 24 GB of
+memory, running Go 1.27.4 and Rust 1.99.1 natively on arm64. The incremental
+build adds a `GET /foo` route that returns HTTP 200. The `incremental-builds`
+branch contains the exact edits. Its first parent is the unchanged baseline.
 
 In a fresh clone, run `git switch incremental-builds` to check out the branch.
 Download Go modules (`go mod download`) and Rust dependencies
 (`cargo fetch --locked`) in their respective app directories before timing.
-For each pair, use the same checkout and compiler cache paths for both builds:
+For Go, use a dedicated temporary `GOCACHE` directory and set `GOPROXY=off`
+and `GOTOOLCHAIN=local` after downloading modules. For each pair, use the
+same checkout and compiler cache paths for both builds:
 
-1. Run `git switch --detach incremental-builds^`. Remove the Go build cache
-   and Beego binary, or the Cargo build and target outputs for the app.
+1. Run `git switch --detach incremental-builds^`. Remove the dedicated Go
+   build cache and the app binary, or the Cargo build and target outputs.
 2. Time the app's build command below, from its directory.
 3. Run `git switch incremental-builds`. Keep the compiled artifacts and time
    the same command again. Do not time cleanup or either branch switch.
 
 | App directory | Timed command |
 | --- | --- |
+| `laravel-go` | `go build -mod=readonly -o app .` |
 | `beego-go` | `go build -mod=readonly -o app .` |
 | `rocket` | `cargo build --offline --locked --bin chirper-rocket` |
 | `laravel-rust` | `cargo build --offline --locked` |
@@ -316,11 +324,11 @@ complete, unambiguous telemetry, a successful restore, and stable counters.
 That telemetry is internal to Laravel Cloud; the HTTP method above is the
 customer-accessible approximation.
 
-For each framework in each of the nine regions, we took the first 100
-verified, distinct trials by wake request time. We pooled those 900 durations
-per framework (5,400 total), then sorted them and computed p01, p05, p50, p95,
-and p99 by linear interpolation at position `(n - 1) × percentile / 100`,
-counting from zero. We rounded the results to whole milliseconds.
+For each framework in each of the nine regions, we took the first 100 verified,
+distinct trials by wake request time. We pooled those 900 durations per
+framework (6,300 total), then sorted them and computed p01, p05, p50, p95, and
+p99 by linear interpolation at position `(n - 1) × percentile / 100`, counting
+from zero. We rounded the results to whole milliseconds.
 
 
 [scale-to-zero]: https://laravel.com/cloud/docs/compute#scale-to-zero
