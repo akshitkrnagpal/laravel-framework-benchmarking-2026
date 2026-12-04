@@ -4,3 +4,4 @@ local/results/**/edge-*.log
 local/results/**/resources.jsonl
 local/results/**/*.tgz
 .DS_Store
+local/results/**/*.bin.gz

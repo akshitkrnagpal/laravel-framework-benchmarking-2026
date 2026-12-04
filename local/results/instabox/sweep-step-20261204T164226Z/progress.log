@@ -1,0 +1,17 @@
+[16:42:26] starting laravel-rust stack
+[16:42:35] laravel-rust ready: seed 10 200  page2=12200B targets=1000
+[16:42:35] starting laravel-go stack
+[16:42:45] laravel-go ready: seed 10 200  page2=12200B targets=1000
+[16:42:45] starting adonis-kysely stack
+[16:42:52] adonis-kysely ready: seed 10 200  page2=12200B targets=1000
+[16:42:52] layout shared: edge cpus 2, vegeta cpus 0-1
+[16:42:52] warm-up: 20s at 500 RPS per app (not scored)
+[16:44:23] test rust at 3000 RPS
+| v3000-rust | 3000 | 2856 | 2808 | 0 | 0.6 | 799.1 | 833 | 68% | 31% | 30% | 33% | fails |
+[16:45:11] test rust at 3250 RPS
+| v3250-rust | 3250 | 2091 | 2052 | 0 | 777.5 | 881.1 | 905 | 99% | 28% | 35% | 38% | fails |
+[16:45:58] test rust at 3500 RPS
+| v3500-rust | 3500 | 1903 | 1863 | 0 | 852.8 | 1027.5 | 1068 | 97% | 31% | 36% | 35% | fails |
+[16:46:45] test rust at 3750 RPS
+| v3750-rust | 3750 | 1925 | 1888 | 0 | 825.1 | 1003.7 | 1059 | 98% | 30% | 36% | 35% | fails |
+[16:47:34] sweep finished: /data/home/bench/local/results/sweep-step-20261204T164226Z

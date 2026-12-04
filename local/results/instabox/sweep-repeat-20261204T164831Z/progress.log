@@ -1,0 +1,21 @@
+[16:48:31] starting laravel-rust stack
+[16:48:43] laravel-rust ready: seed 10 200  page2=12200B targets=1000
+[16:48:44] starting laravel-go stack
+[16:48:52] laravel-go ready: seed 10 200  page2=12200B targets=1000
+[16:48:52] starting adonis-kysely stack
+[16:49:03] adonis-kysely ready: seed 10 200  page2=12200B targets=1000
+[16:49:03] layout shared: edge cpus 2, vegeta cpus 0-1
+[16:49:03] warm-up: 20s at 500 RPS per app (not scored)
+[16:50:35] test rust at 3000 RPS
+| v3000-rust | 3000 | 3000 | 3000 | 0 | 0.5 | 5.8 | 163 | 58% | 30% | 27% | 26% | holds |
+[16:51:56] test rust at 3250 RPS
+| v3250-rust | 3250 | 3250 | 3250 | 0 | 0.6 | 8.3 | 44 | 61% | 32% | 29% | 27% | holds |
+[16:53:18] test go at 3000 RPS
+| v3000-go | 3000 | 2800 | 2781 | 0 | 477.4 | 1562.4 | 3314 | 100% | 27% | 29% | 24% | fails |
+[16:54:41] test rust at 3000 RPS
+| v3000-rust | 3000 | 3000 | 3000 | 0 | 0.5 | 8.1 | 1079 | 55% | 29% | 25% | 21% | holds |
+[16:56:03] test rust at 3250 RPS
+| v3250-rust | 3250 | 3250 | 3250 | 0 | 0.5 | 1.8 | 47 | 60% | 31% | 27% | 23% | holds |
+[16:57:25] test adonis at 2500 RPS
+| v2500-adonis | 2500 | 2204 | 2189 | 0 | 698.5 | 853.7 | 1960 | 99% | 21% | 25% | 18% | fails |
+[16:58:47] sweep finished: /data/home/bench/local/results/sweep-repeat-20261204T164831Z

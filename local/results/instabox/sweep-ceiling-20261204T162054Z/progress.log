@@ -1,0 +1,23 @@
+[16:20:54] starting laravel-rust stack
+[16:21:05] laravel-rust ready: seed 10 200  page2=12200B targets=1000
+[16:21:05] starting laravel-go stack
+[16:21:13] laravel-go ready: seed 10 200  page2=12200B targets=1000
+[16:21:13] starting adonis-kysely stack
+[16:21:25] adonis-kysely ready: seed 10 200  page2=12200B targets=1000
+[16:21:25] warm-up: 20s at 500 RPS per app (not scored)
+[16:22:57] test rust at 3000 RPS
+| v3000-rust | 3000 | 3000 | 3000 | 0 | 0.5 | 2.8 | 271 | 56% | 29% | 26% | 24% | holds |
+[16:24:18] test go at 3000 RPS
+| v3000-go | 3000 | 3000 | 3000 | 0 | 0.8 | 7.6 | 218 | 81% | 30% | 28% | 21% | holds |
+[16:25:40] test adonis at 3000 RPS
+| v3000-adonis | 3000 | 2220 | 2204 | 0 | 692.3 | 875.3 | 3569 | 99% | 21% | 26% | 19% | fails |
+[16:27:02] test rust at 3500 RPS
+| v3500-rust | 3500 | 2565 | 2533 | 0 | 619.3 | 780.5 | 1558 | 100% | 24% | 27% | 23% | fails |
+[16:28:25] test rust at 4000 RPS
+| v4000-rust | 4000 | 2301 | 2273 | 0 | 702.8 | 802.6 | 819 | 100% | 24% | 30% | 31% | fails |
+[16:29:47] skip rust:4500 (rust failed twice)
+[16:29:47] skip rust:5000 (rust failed twice)
+[16:29:47] skip rust:5500 (rust failed twice)
+[16:29:47] skip rust:6000 (rust failed twice)
+[16:29:47] skip rust:7000 (rust failed twice)
+[16:29:48] sweep finished: /data/home/bench/local/results/sweep-ceiling-20261204T162054Z
