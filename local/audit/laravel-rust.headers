@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+vary: access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+Content-Encoding: gzip
+

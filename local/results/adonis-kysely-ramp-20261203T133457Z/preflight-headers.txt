@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Thu, 03 Dec 2026 13:35:08 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+x-frame-options: DENY
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+set-cookie: adonis-session=s%3AeyJtZXNzYWdlIjoiYzIwOGU1OWUtMWJiMi00MWZjLWExNDctMWRlZGVhYWRiODc2IiwicHVycG9zZSI6ImFkb25pcy1zZXNzaW9uIn0.qZa1aElgtr8OM2WZypWNFy-Gs19Fcd-ozZkNhVxm7BQ; Max-Age=7200; Path=/; HttpOnly; Secure; SameSite=Lax
+x-request-id: 3169a3f6-d859-4588-9bca-4130d3deac74
+Content-Encoding: gzip
+

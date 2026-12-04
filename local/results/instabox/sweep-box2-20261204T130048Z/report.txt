@@ -1,0 +1,84 @@
+
+### 2000 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2000.0 | 0 (0.00%) | 0 | 0.6 / 3.4 / 16.5 | 38% | 13 MiB | 18% | 103% | holds |
+| Laravel Go | 2000.1 | 0 (0.00%) | 0 | 0.7 / 3.7 / 15.8 | 55% | 12 MiB | 19% | 105% | holds |
+| AdonisJS+Kysely | 2000.1 | 0 (0.00%) | 0 | 0.5 / 4.2 / 21.7 | 31% | 144 MiB | 19% | 106% | holds |
+
+### 2000 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2000.0 | 0 (0.00%) | 0 | 0.7 / 3.9 / 13.7 | 37% | 19 MiB | 18% | 108% | holds |
+| Laravel Go | 2000.0 | 0 (0.00%) | 0 | 0.8 / 4.0 / 16.6 | 56% | 21 MiB | 19% | 106% | holds |
+| AdonisJS+Kysely | 2000.0 | 0 (0.00%) | 0 | 0.5 / 4.7 / 24.6 | 31% | 155 MiB | 19% | 105% | holds |
+
+### 2000 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2000.0 | 0 (0.00%) | 0 | 0.7 / 5.6 / 18.0 | 41% | 104 MiB | 18% | 109% | holds |
+| Laravel Go | 2000.0 | 0 (0.00%) | 0 | 0.8 / 6.7 / 22.2 | 57% | 31 MiB | 20% | 106% | holds |
+| AdonisJS+Kysely | 1999.1 | 0 (0.00%) | 59 | 0.7 / 8.6 / 34.7 | 35% | 133 MiB | 20% | 111% | degraded |
+
+### 2500 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.1 | 0 (0.00%) | 0 | 0.7 / 8.8 / 19.4 | 46% | 14 MiB | 22% | 125% | holds |
+| Laravel Go | 2500.1 | 0 (0.00%) | 0 | 0.9 / 9.7 / 25.9 | 68% | 13 MiB | 24% | 127% | holds |
+| AdonisJS+Kysely | 2497.4 | 0 (0.00%) | 158 | 0.7 / 17.1 / 42.7 | 39% | 151 MiB | 25% | 132% | degraded |
+
+### 2500 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.1 | 0 (0.00%) | 0 | 0.7 / 9.5 / 17.0 | 46% | 20 MiB | 22% | 130% | holds |
+| Laravel Go | 2499.8 | 0 (0.00%) | 17 | 1.1 / 12.1 / 26.6 | 69% | 33 MiB | 24% | 129% | degraded |
+| AdonisJS+Kysely | 2498.3 | 0 (0.00%) | 103 | 0.7 / 17.7 / 48.8 | 39% | 142 MiB | 24% | 133% | degraded |
+
+### 2500 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.1 | 0 (0.00%) | 0 | 0.9 / 13.5 / 32.4 | 49% | 104 MiB | 23% | 128% | holds |
+| Laravel Go | 2500.1 | 0 (0.00%) | 0 | 1.4 / 14.1 / 31.8 | 69% | 33 MiB | 24% | 129% | holds |
+| AdonisJS+Kysely | 2498.1 | 0 (0.00%) | 116 | 0.8 / 22.9 / 48.9 | 39% | 124 MiB | 24% | 131% | degraded |
+
+### 3000 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3000.1 | 0 (0.00%) | 0 | 1.0 / 14.7 / 24.3 | 56% | 15 MiB | 27% | 145% | holds |
+| Laravel Go | 3000.0 | 0 (0.00%) | 13 | 3.4 / 19.5 / 33.2 | 80% | 16 MiB | 30% | 149% | degraded |
+| AdonisJS+Kysely | 2520.2 | 0 (0.00%) | 28791 | 517.5 / 684.5 / 729.9 | 100% | 216 MiB | 25% | 139% | overloaded |
+
+### 3000 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2999.9 | 0 (0.00%) | 7 | 2.1 / 20.0 / 33.2 | 56% | 20 MiB | 28% | 150% | degraded |
+| Laravel Go | 2998.2 | 0 (0.00%) | 117 | 7.0 / 36.1 / 62.3 | 81% | 41 MiB | 30% | 152% | degraded |
+| AdonisJS+Kysely | 2462.1 | 0 (0.00%) | 32276 | 533.9 / 711.2 / 767.2 | 99% | 194 MiB | 25% | 138% | overloaded |
+
+### 3000 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2999.5 | 0 (0.00%) | 33 | 3.4 / 23.7 / 40.3 | 59% | 105 MiB | 28% | 156% | degraded |
+| Laravel Go | 2910.1 | 0 (0.00%) | 5398 | 84.2 / 438.9 / 620.8 | 91% | 112 MiB | 31% | 161% | degraded |
+| AdonisJS+Kysely | 2467.9 | 0 (0.00%) | 31796 | 519.9 / 715.9 / 789.3 | 99% | 182 MiB | 25% | 140% | overloaded |
+
+### 3500 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3498.8 | 0 (0.00%) | 73 | 6.9 / 26.7 / 39.9 | 62% | 20 MiB | 31% | 174% | degraded |
+| Laravel Go | 3044.8 | 0 (0.00%) | 27370 | 287.3 / 740.3 / 996.6 | 100% | 150 MiB | 29% | 171% | overloaded |
+| AdonisJS+Kysely | 2521.6 | 0 (0.00%) | 58683 | 535.4 / 743.2 / 824.6 | 100% | 218 MiB | 25% | 141% | overloaded |
+
+### 3500 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3353.4 | 97 (0.05%) | 8649 | 81.7 / 307.4 / 439.1 | 76% | 110 MiB | 31% | 186% | degraded |
+| Laravel Go | 3053.9 | 0 (0.00%) | 26774 | 242.9 / 718.9 / 962.1 | 99% | 153 MiB | 30% | 175% | overloaded |
+| AdonisJS+Kysely | 2471.4 | 0 (0.00%) | 61718 | 547.6 / 766.9 / 859.0 | 99% | 196 MiB | 25% | 138% | overloaded |
+
+### 3500 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3051.5 | 1711 (0.93%) | 24999 | 223.3 / 488.2 / 555.0 | 89% | 115 MiB | 32% | 174% | overloaded |
+| Laravel Go | 2787.7 | 0 (0.00%) | 42745 | 374.0 / 887.8 / 1191.4 | 97% | 165 MiB | 31% | 163% | overloaded |
+| AdonisJS+Kysely | 2421.7 | 0 (0.00%) | 64699 | 566.9 / 776.9 / 835.0 | 98% | 185 MiB | 25% | 135% | overloaded |

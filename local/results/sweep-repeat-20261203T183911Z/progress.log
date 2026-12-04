@@ -1,0 +1,53 @@
+[00:09:11] starting laravel-rust stack
+[00:09:21] laravel-rust pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=   12200B show=     222B
+[00:09:21] starting adonis-kysely stack
+[00:09:31] adonis-kysely pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=   12200B show=     222B
+[00:09:31] warm-up: 20s at 500 RPS per app (not scored)
+[00:10:33] laravel-rust mysql after warm-up: Com_select=28029 Com_stmt_execute=28238 Com_stmt_prepare=100 Questions=28265 
+[00:10:33] adonis-kysely mysql after warm-up: Com_select=28020 Com_stmt_execute=0 Com_stmt_prepare=0 Questions=28026 
+[00:10:33] repeat 1 level 2000 RPS: order laravel-rust adonis-kysely
+
+### 2000 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:13:15] repeat 1 level 2500 RPS: order adonis-kysely laravel-rust
+
+### 2500 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:15:57] repeat 1 level 3000 RPS: order laravel-rust adonis-kysely
+
+### 3000 RPS offered, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:18:39] repeat 2 level 2000 RPS: order adonis-kysely laravel-rust
+
+### 2000 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:21:21] repeat 2 level 2500 RPS: order laravel-rust adonis-kysely
+
+### 2500 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:24:03] repeat 2 level 3000 RPS: order adonis-kysely laravel-rust
+
+### 3000 RPS offered, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:26:45] repeat 3 level 2000 RPS: order laravel-rust adonis-kysely
+
+### 2000 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:29:27] repeat 3 level 2500 RPS: order adonis-kysely laravel-rust
+
+### 2500 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:32:09] repeat 3 level 3000 RPS: order laravel-rust adonis-kysely
+
+### 3000 RPS offered, run 3 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+[00:34:52] sweep finished: local/results/sweep-repeat-20261203T183911Z

@@ -1,0 +1,28 @@
+
+### 3000 RPS offered after a ramp, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2996.1 | 0 (0.00%) | 0 | 4.6 / 34.3 / 47.0 | 55% | 20 MiB | 27% | 160% | holds |
+| Laravel Go | 2993.0 | 0 (0.00%) | 0 | 11.9 / 45.7 / 71.7 | 80% | 28 MiB | 28% | 162% | holds |
+| AdonisJS+Kysely | 2511.1 | 0 (0.00%) | 0 | 491.9 / 737.5 / 802.7 | 91% | 171 MiB | 27% | 146% | overloaded |
+
+### 3000 RPS offered after a ramp, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2989.4 | 0 (0.00%) | 0 | 10.7 / 45.8 / 65.0 | 56% | 117 MiB | 28% | 169% | holds |
+| Laravel Go | 2997.0 | 0 (0.00%) | 0 | 14.2 / 45.3 / 60.0 | 81% | 35 MiB | 29% | 167% | holds |
+| AdonisJS+Kysely | 2624.3 | 0 (0.00%) | 0 | 383.4 / 687.5 / 756.5 | 88% | 179 MiB | 26% | 154% | overloaded |
+
+### 3500 RPS offered after a ramp, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3145.1 | 0 (0.00%) | 0 | 184.1 / 424.9 / 498.9 | 74% | 126 MiB | 30% | 197% | overloaded |
+| Laravel Go | 2987.9 | 0 (0.00%) | 0 | 252.5 / 696.9 / 894.2 | 98% | 143 MiB | 28% | 186% | overloaded |
+| AdonisJS+Kysely | 2445.8 | 0 (0.00%) | 0 | 548.2 / 774.3 / 826.2 | 99% | 181 MiB | 26% | 149% | overloaded |
+
+### 3500 RPS offered after a ramp, run 2 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3146.0 | 0 (0.00%) | 0 | 190.0 / 468.6 / 604.0 | 78% | 140 MiB | 29% | 197% | overloaded |
+| Laravel Go | 2988.5 | 0 (0.00%) | 0 | 263.7 / 683.5 / 881.5 | 98% | 138 MiB | 29% | 186% | overloaded |
+| AdonisJS+Kysely | 2455.4 | 0 (0.00%) | 0 | 535.9 / 807.2 / 916.4 | 98% | 176 MiB | 26% | 147% | overloaded |

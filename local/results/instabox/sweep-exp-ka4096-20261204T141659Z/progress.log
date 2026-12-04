@@ -1,0 +1,11 @@
+[14:16:59] starting adonis-kysely stack
+[14:17:07] adonis-kysely pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=12200B show=222B
+[14:17:07] warm-up: 20s at 500 RPS per app (not scored)
+[14:17:38] adonis-kysely mysql after warm-up: Com_select=28025 Com_stmt_execute=0 Com_stmt_prepare=0 Questions=28031 
+[14:17:38] repeat 1 level 3000 RPS: order adonis-kysely
+
+### 3000 RPS offered after a ramp, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| AdonisJS+Kysely | 2791.3 | 0 (0.00%) | 0 | 38.1 / 628.3 / 704.1 | 69% | 174 MiB | 27% | 160% | overloaded |
+[14:19:14] sweep finished: /data/home/bench/local/results/sweep-exp-ka4096-20261204T141659Z

@@ -1,0 +1,5 @@
+
+### 3000 RPS offered after a ramp, run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| AdonisJS+Kysely | 2117.1 | 141 (0.11%) | 0 | 620.0 / 902.9 / 1106.6 | 99% | 207 MiB | 36% | 144% | overloaded |

@@ -1,0 +1,35 @@
+[21:41:41] starting laravel-rust stack
+[21:41:53] laravel-rust pool=DB_MAX_CONNECTIONS=40 ready: seed 10 200  page2=   12200B show=     222B
+[21:41:54] warm-up: 20s at 500 RPS per app (not scored)
+[21:42:25] laravel-rust mysql after warm-up: Com_select=28032 Com_stmt_execute=28241 Com_stmt_prepare=64 Questions=28264 
+[21:42:25] level 2500 RPS: order laravel-rust
+
+### 2500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.0 | 0 (0.00%) | 2 | 1.4 / 4.9 / 35.2 | 70% | 24 MiB | 33% | 138% | degraded |
+[21:43:46] level 3000 RPS: order laravel-rust
+
+### 3000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2481.6 | 0 (0.00%) | 31108 | 529.1 / 732.8 / 794.3 | 80% | 150 MiB | 28% | 147% | overloaded |
+[21:45:08] level 3500 RPS: order laravel-rust
+
+### 3500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2348.5 | 0 (0.00%) | 69094 | 691.7 / 743.9 / 778.5 | 80% | 151 MiB | 24% | 141% | overloaded |
+[21:46:30] level 4000 RPS: order laravel-rust
+
+### 4000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2346.8 | 0 (0.00%) | 99195 | 691.2 / 743.7 / 784.1 | 80% | 154 MiB | 24% | 139% | overloaded |
+[21:47:52] level 4500 RPS: order laravel-rust
+
+### 4500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2053.6 | 0 (0.00%) | 146787 | 718.7 / 1008.0 / 1716.4 | 80% | 154 MiB | 26% | 138% | overloaded |
+[21:49:14] sweep finished: local/results/sweep-rust-pool40-20261203T161141Z

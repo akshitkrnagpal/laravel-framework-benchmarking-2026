@@ -1,0 +1,6 @@
+# Raw, large or regenerable benchmark artifacts (summaries, reports and per-test k6 JSON are kept)
+local/results/**/samples.json.gz
+local/results/**/edge-*.log
+local/results/**/resources.jsonl
+local/results/**/*.tgz
+.DS_Store

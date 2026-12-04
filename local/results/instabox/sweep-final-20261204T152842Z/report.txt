@@ -1,0 +1,7 @@
+
+### 3000 RPS offered (cold start, no ramp), run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2997.1 | 0 (0.00%) | 0 | 4.9 / 29.6 / 53.8 | 57% | 22 MiB | 28% | 161% | holds |
+| Laravel Go | 2981.5 | 0 (0.00%) | 0 | 36.2 / 120.2 / 164.3 | 90% | 34 MiB | 31% | 178% | holds |
+| AdonisJS+Kysely | 2418.3 | 0 (0.00%) | 0 | 532.2 / 743.6 / 806.8 | 99% | 185 MiB | 27% | 148% | overloaded |
