@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+x-frame-options: DENY
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+set-cookie: adonis-session=s%3AeyJtZXNzYWdlIjoiYTEwMjFlOTEtNDRjNC00ODgwLTg4ODUtZTkxMzg1NmNkZDY5IiwicHVycG9zZSI6ImFkb25pcy1zZXNzaW9uIn0.vNhFNB2Jcx424na-kO-aB13NaDGT9v1aB-lDqtY8HKA; Max-Age=7200; Path=/; HttpOnly; Secure; SameSite=Lax
+Content-Encoding: gzip
+

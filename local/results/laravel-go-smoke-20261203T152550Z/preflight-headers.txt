@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Thu, 03 Dec 2026 15:25:59 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Request-Id: 8ae6f29db691ac4b6d1938b08aa13a27
+Content-Encoding: gzip
+

@@ -1,0 +1,6 @@
+{"name":"warmup-rust","app":"laravel-rust","rate":500,"dur":20,"rep":0,"warm":0,"t0":1796398148.882577,"t1":1796398169.1582184}
+{"name":"warmup-go","app":"laravel-go","rate":500,"dur":20,"rep":0,"warm":0,"t0":1796398179.3460798,"t1":1796398199.5764337}
+{"name":"warmup-adonis","app":"adonis-kysely","rate":500,"dur":20,"rep":0,"warm":0,"t0":1796398209.7668715,"t1":1796398230.052261}
+{"name":"w3000-rust-n1","app":"laravel-rust","rate":3000,"dur":60,"rep":1,"warm":0,"t0":1796398240.350759,"t1":1796398300.5942764}
+{"name":"w3000-go-n1","app":"laravel-go","rate":3000,"dur":60,"rep":1,"warm":0,"t0":1796398320.8756437,"t1":1796398381.2470555}
+{"name":"w3000-adonis-n1","app":"adonis-kysely","rate":3000,"dur":60,"rep":1,"warm":0,"t0":1796398401.441008,"t1":1796398462.0149622}

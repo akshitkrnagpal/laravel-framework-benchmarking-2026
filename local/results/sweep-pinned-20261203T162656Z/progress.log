@@ -1,0 +1,59 @@
+[21:56:56] starting laravel-rust stack
+[21:57:06] laravel-rust pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=   12200B show=     222B
+[21:57:06] starting laravel-go stack
+[21:57:17] laravel-go pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=   12200B show=     222B
+[21:57:17] starting adonis-kysely stack
+[21:57:30] adonis-kysely pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=   12200B show=     222B
+[21:57:30] warm-up: 20s at 500 RPS per app (not scored)
+[21:59:03] laravel-rust mysql after warm-up: Com_select=28030 Com_stmt_execute=28239 Com_stmt_prepare=145 Questions=28271 
+[21:59:03] laravel-go mysql after warm-up: Com_select=28031 Com_stmt_execute=0 Com_stmt_prepare=0 Questions=28275 
+[21:59:03] adonis-kysely mysql after warm-up: Com_select=28026 Com_stmt_execute=0 Com_stmt_prepare=0 Questions=28032 
+[21:59:03] level 2000 RPS: order laravel-rust laravel-go adonis-kysely
+
+### 2000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2000.0 | 0 (0.00%) | 0 | 1.1 / 2.7 / 4.4 | 56% | 12 MiB | 26% | 112% | holds |
+| Laravel Go | 2000.0 | 0 (0.00%) | 0 | 1.7 / 4.6 / 7.0 | 77% | 10 MiB | 28% | 110% | holds |
+| AdonisJS+Kysely | 2000.0 | 0 (0.00%) | 1 | 1.0 / 2.8 / 11.9 | 47% | 188 MiB | 29% | 116% | degraded |
+[22:03:06] level 2500 RPS: order laravel-go adonis-kysely laravel-rust
+
+### 2500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.0 | 0 (0.00%) | 0 | 1.3 / 3.4 / 5.6 | 68% | 12 MiB | 32% | 133% | holds |
+| Laravel Go | 2459.6 | 0 (0.00%) | 2428 | 10.7 / 650.5 / 1013.9 | 91% | 136 MiB | 34% | 147% | degraded |
+| AdonisJS+Kysely | 2494.2 | 0 (0.00%) | 352 | 1.1 / 4.0 / 36.9 | 56% | 174 MiB | 35% | 142% | degraded |
+[22:07:10] level 3000 RPS: order adonis-kysely laravel-rust laravel-go
+
+### 3000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 3000.0 | 0 (0.00%) | 0 | 1.6 / 5.0 / 11.6 | 78% | 24 MiB | 38% | 157% | holds |
+| Laravel Go | 2476.2 | 0 (0.00%) | 31434 | 486.3 / 1236.8 / 1675.7 | 94% | 167 MiB | 34% | 147% | overloaded |
+| AdonisJS+Kysely | 3000.0 | 0 (0.00%) | 0 | 1.2 / 4.0 / 12.1 | 63% | 168 MiB | 40% | 156% | holds |
+[22:11:14] level 3500 RPS: order laravel-rust laravel-go adonis-kysely
+
+### 3500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2834.1 | 0 (0.00%) | 39955 | 530.0 / 659.5 / 800.6 | 100% | 157 MiB | 42% | 170% | overloaded |
+| Laravel Go | 2550.7 | 0 (0.00%) | 56963 | 494.0 / 1246.1 / 1704.7 | 93% | 179 MiB | 34% | 147% | overloaded |
+| AdonisJS+Kysely | 3497.6 | 0 (0.00%) | 146 | 1.3 / 7.7 / 44.6 | 72% | 165 MiB | 47% | 183% | degraded |
+[22:15:19] level 4000 RPS: order laravel-go adonis-kysely laravel-rust
+
+### 4000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2759.1 | 0 (0.00%) | 74458 | 537.2 / 765.3 / 1248.1 | 100% | 155 MiB | 41% | 165% | overloaded |
+| Laravel Go | 2306.8 | 0 (0.00%) | 101589 | 553.2 / 1437.8 / 1973.2 | 93% | 180 MiB | 35% | 148% | overloaded |
+| AdonisJS+Kysely | 3807.3 | 0 (0.00%) | 11587 | 5.6 / 441.9 / 593.3 | 89% | 360 MiB | 54% | 218% | degraded |
+[22:19:24] level 4500 RPS: order adonis-kysely laravel-rust laravel-go
+
+### 4500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2742.0 | 0 (0.00%) | 105483 | 555.9 / 736.1 / 960.6 | 99% | 162 MiB | 42% | 168% | overloaded |
+| Laravel Go | 2502.0 | 0 (0.00%) | 119902 | 519.8 / 1302.3 / 1769.7 | 95% | 172 MiB | 35% | 151% | overloaded |
+| AdonisJS+Kysely | 3044.8 | 0 (0.00%) | 87309 | 432.3 / 771.1 / 917.4 | 100% | 379 MiB | 50% | 208% | overloaded |
+[22:23:31] sweep finished: local/results/sweep-pinned-20261203T162656Z

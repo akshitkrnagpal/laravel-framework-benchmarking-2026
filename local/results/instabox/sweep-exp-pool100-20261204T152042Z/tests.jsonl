@@ -1,0 +1,2 @@
+{"name":"warmup-adonis","app":"adonis-kysely","rate":500,"dur":20,"rep":0,"warm":0,"t0":1796397654.2976012,"t1":1796397674.822096}
+{"name":"w3000-adonis-n1","app":"adonis-kysely","rate":3000,"dur":60,"rep":1,"warm":15,"t0":1796397685.120857,"t1":1796397761.095298}

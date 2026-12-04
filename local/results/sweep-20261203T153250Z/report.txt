@@ -1,0 +1,63 @@
+
+### 1000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 1000.1 | 0 (0.00%) | 0 | 1.0 / 2.4 / 4.2 | 30% | 13 MiB | 15% | 62% | holds |
+| Laravel Go | 1000.0 | 0 (0.00%) | 0 | 1.1 / 3.4 / 5.5 | 43% | 12 MiB | 15% | 59% | holds |
+| AdonisJS+Kysely | 1000.0 | 0 (0.00%) | 0 | 1.0 / 2.2 / 3.7 | 27% | 119 MiB | 17% | 65% | holds |
+
+### 1500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 1500.0 | 0 (0.00%) | 0 | 1.2 / 2.8 / 4.4 | 42% | 13 MiB | 20% | 88% | holds |
+| Laravel Go | 1500.1 | 0 (0.00%) | 0 | 1.4 / 4.3 / 6.4 | 63% | 15 MiB | 23% | 90% | holds |
+| AdonisJS+Kysely | 1500.0 | 0 (0.00%) | 0 | 1.0 / 2.5 / 5.1 | 34% | 146 MiB | 23% | 89% | holds |
+
+### 2000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2000.1 | 0 (0.00%) | 0 | 1.2 / 3.2 / 5.1 | 55% | 18 MiB | 27% | 114% | holds |
+| Laravel Go | 2000.0 | 0 (0.00%) | 0 | 1.7 / 4.8 / 6.8 | 82% | 20 MiB | 30% | 113% | holds |
+| AdonisJS+Kysely | 2000.0 | 0 (0.00%) | 0 | 1.1 / 2.7 / 4.8 | 45% | 143 MiB | 31% | 114% | holds |
+
+### 2500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.0 | 0 (0.00%) | 0 | 1.3 / 3.8 / 5.9 | 67% | 23 MiB | 33% | 134% | holds |
+| Laravel Go | 2486.8 | 0 (0.00%) | 797 | 2.5 / 196.8 / 349.3 | 98% | 70 MiB | 37% | 145% | degraded |
+| AdonisJS+Kysely | 2500.0 | 0 (0.00%) | 0 | 1.1 / 3.0 / 5.2 | 55% | 142 MiB | 38% | 139% | holds |
+
+### 3000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2571.2 | 0 (0.00%) | 25731 | 461.8 / 694.5 / 735.6 | 81% | 151 MiB | 28% | 151% | overloaded |
+| Laravel Go | 2562.3 | 0 (0.00%) | 26261 | 460.3 / 1151.2 / 1564.3 | 100% | 183 MiB | 30% | 156% | overloaded |
+| AdonisJS+Kysely | 2999.9 | 0 (0.00%) | 10 | 1.3 / 3.9 / 7.2 | 64% | 142 MiB | 46% | 160% | degraded |
+
+### 3500 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2424.1 | 0 (0.00%) | 64556 | 671.8 / 708.9 / 733.1 | 81% | 159 MiB | 24% | 143% | overloaded |
+| Laravel Go | 2483.6 | 0 (0.00%) | 60987 | 506.6 / 1282.1 / 1780.4 | 100% | 189 MiB | 31% | 156% | overloaded |
+| AdonisJS+Kysely | 3500.1 | 0 (0.00%) | 0 | 1.4 / 5.7 / 11.2 | 72% | 151 MiB | 54% | 186% | holds |
+
+### 4000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2393.6 | 0 (0.00%) | 96390 | 668.5 / 752.0 / 813.5 | 80% | 160 MiB | 24% | 142% | overloaded |
+| Laravel Go | 2556.1 | 0 (0.00%) | 86617 | 500.2 / 1239.9 / 1679.4 | 100% | 206 MiB | 31% | 159% | overloaded |
+| AdonisJS+Kysely | 3498.2 | 0 (0.00%) | 30112 | 388.9 / 520.8 / 570.8 | 100% | 403 MiB | 56% | 208% | overloaded |
+
+### 5000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2398.0 | 0 (0.00%) | 156138 | 678.1 / 721.2 / 786.2 | 81% | 156 MiB | 24% | 142% | overloaded |
+| Laravel Go | 2642.9 | 0 (0.00%) | 141430 | 495.4 / 1212.0 / 1640.4 | 100% | 213 MiB | 29% | 155% | overloaded |
+| AdonisJS+Kysely | 3527.9 | 0 (0.00%) | 88330 | 413.0 / 530.9 / 594.6 | 100% | 415 MiB | 53% | 202% | overloaded |
+
+### 6000 RPS offered (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2405.5 | 0 (0.00%) | 215667 | 681.2 / 725.9 / 759.0 | 81% | 163 MiB | 24% | 142% | overloaded |
+| Laravel Go | 2646.8 | 0 (0.00%) | 201205 | 495.2 / 1218.1 / 1657.9 | 100% | 201 MiB | 29% | 155% | overloaded |
+| AdonisJS+Kysely | 3556.0 | 0 (0.00%) | 146644 | 413.0 / 530.5 / 578.4 | 100% | 398 MiB | 53% | 203% | overloaded |

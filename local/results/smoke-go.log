@@ -1,0 +1,19 @@
+[19:04:46] starting mysql
+[19:04:55] migrating + seeding
+10	200
+[19:04:56] starting app + edge
+HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Thu, 03 Dec 2026 13:34:57 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Request-Id: bde9051db3e8fca4b45565ca3a441cf7
+Content-Encoding: gzip
+
+smoke: stack left running
+{"id":7,"text":"Chirp 7","author_id":7,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","author":{"id":7,"username":"author7","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z"}}{"current_page":2,"data":[{"id":150,"text":"Chirp 150","author_id":10,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","author":{"id":10,"username":"author10","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z"}},{"id":149,"text":"Chirp 149","author_id":9,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","author":{"id":9,"username":"author9","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z"}},{"id":148,"text":"Chirp 148","author_id":8,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","a

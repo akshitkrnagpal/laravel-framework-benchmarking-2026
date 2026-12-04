@@ -1,0 +1,3 @@
+app 0.24% 14.53MiB / 4GiB
+mysql 0.43% 494.1MiB / 4GiB
+edge 0.13% 15.73MiB / 1GiB

@@ -1,0 +1,6 @@
+Com_select	518
+Com_stmt_close	518
+Com_stmt_execute	518
+Com_stmt_prepare	1029
+Connections	15
+Questions	760
