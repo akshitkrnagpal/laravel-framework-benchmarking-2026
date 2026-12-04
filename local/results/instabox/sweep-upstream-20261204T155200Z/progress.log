@@ -1,0 +1,27 @@
+[15:52:00] starting laravel-rust stack
+[15:52:09] laravel-rust pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=12200B show=222B
+[15:52:09] starting laravel-go stack
+[15:52:16] laravel-go pool=DB_MAX_CONNECTIONS=40 ready: seed 10 200  page2=12200B show=222B
+[15:52:17] starting adonis-kysely stack
+[15:52:26] adonis-kysely pool=DB_MAX_CONNECTIONS=20 ready: seed 10 200  page2=12200B show=222B
+[15:52:26] warm-up: 20s at 500 RPS per app (not scored)
+[15:53:58] laravel-rust mysql after warm-up: Com_select=28032 Com_stmt_execute=28241 Com_stmt_prepare=154 Questions=28274 
+[15:53:58] laravel-go mysql after warm-up: Com_select=28032 Com_stmt_execute=12016 Com_stmt_prepare=24027 Questions=28073 
+[15:53:58] adonis-kysely mysql after warm-up: Com_select=28025 Com_stmt_execute=0 Com_stmt_prepare=0 Questions=28031 
+[15:53:58] repeat 1 level 2500 RPS: order laravel-rust laravel-go adonis-kysely
+
+### 2500 RPS offered (cold start), run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2500.2 | 0 (0.00%) | 0 | 6.1 / 29.9 / 47.3 | 61% | 22 MiB | 32% | 158% | holds |
+| Laravel Go | 2498.5 | 0 (0.00%) | 0 | 7.6 / 47.7 / 75.4 | 80% | 23 MiB | 41% | 149% | holds |
+| AdonisJS+Kysely | 2487.8 | 0 (0.00%) | 0 | 5.6 / 52.2 / 162.0 | 45% | 146 MiB | 26% | 152% | holds |
+[15:58:00] repeat 1 level 3000 RPS: order laravel-go adonis-kysely laravel-rust
+
+### 3000 RPS offered (cold start), run 1 (1 min each)
+| App | Successful RPS | Errors | Dropped | p50 / p95 / p99 ms | App CPU | App mem | MySQL CPU | k6 CPU | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Laravel Rust | 2999.3 | 0 (0.00%) | 0 | 3.9 / 24.2 / 39.4 | 56% | 22 MiB | 28% | 161% | holds |
+| Laravel Go | 2990.7 | 0 (0.00%) | 0 | 20.2 / 62.4 / 98.0 | 87% | 30 MiB | 45% | 167% | holds |
+| AdonisJS+Kysely | 2456.6 | 0 (0.00%) | 0 | 524.4 / 722.0 / 785.0 | 99% | 202 MiB | 26% | 146% | overloaded |
+[16:02:03] sweep finished: /data/home/bench/local/results/sweep-upstream-20261204T155200Z
