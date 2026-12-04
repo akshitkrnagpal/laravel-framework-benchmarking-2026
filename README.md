@@ -15,7 +15,8 @@ We wanted to know two things:
   AdonisJS + Kysely all serve ~1,990 RPS with zero errors. The gap in the claim is the test's 2,000 RPS cap plus noise,
   not a real capacity difference.
 - **Past the cap, on a quiet 4-vCPU AMD EPYC box, AdonisJS + Kysely struggles first.** It shows small drops at 2,500 RPS and
-  **collapses at 3,000 RPS in every run** (9 of 9), settling at ~2,450 RPS with a ~520 ms median.
+  **collapses at 3,000 RPS in every run** (10 of 10), settling at ~2,450 RPS with a ~520 ms median.
+- **The same ranking holds with Laravel's own apps and settings,** including the official Laravel Go app with its DB pool of 40.
 - **Laravel Go is next.** It holds 3,000 RPS at 80–91% CPU and saturates at ~3,000 when 3,500 is offered.
 - **Laravel Rust holds 3,000 RPS in every run at ~56% CPU.** Its ceiling is above what our load generator could drive on
   this box.
@@ -32,7 +33,7 @@ Everything below applies to all three apps equally.
 | Edge | nginx with gzip + keep-alive in front of each app (stand-in for Laravel Cloud's edge), own CPU budget |
 | Load | k6 2.3.0, the repo's request mix (50% latest feed / 20% next / 10% previous / 20% detail), 200 preallocated / 1,500 max VUs, 5 s timeout |
 | Responses | Byte-identical across apps (12,200 B feed page / 222 B detail), 3 queries per feed page, 2 per detail |
-| Fairness fixes | Go uses `interpolateParams=true` (1 round trip per query, like the others); every container gets `nofile=65536` |
+| Fairness fixes | Go uses `interpolateParams=true` (1 round trip per query, like the others), except in the upstream-settings rerun; every container gets `nofile=65536` |
 | Hardware | instabox VM, 4 vCPU AMD EPYC (KVM), 8 GiB, no CPU steal observed. Cores: k6 0–1, MySQL + nginx 2, app 3 |
 
 **Method:** a constant arrival rate for 1 minute per test, after a 20 s warm-up at 500 RPS. There's a 20 s cool-down
@@ -60,6 +61,20 @@ Adonis **2,511 / 2,624 (collapsed)**.
 
 **Final confirmation, cold start at 3,000 RPS with every fix applied:** Rust 2,997 (p99 54 ms, 57% CPU) · Go 2,982
 (p99 164 ms, 90%) · Adonis **2,418** (p50 532 ms, 99%).
+
+### Rerun with upstream's apps and settings
+
+This run uses Laravel's own apps with their README settings, unchanged: Laravel Rust with a DB pool of 20, and Laravel Go
+with a pool of 40 and a plain `DATABASE_URL`, so no `interpolateParams`. Only AdonisJS + Kysely is ours. Same box and
+method as above: cold start, 1 minute per test, one run per level.
+
+| Offered | Laravel Rust | Laravel Go | AdonisJS + Kysely |
+|---|---|---|---|
+| 2,500 | 2,500 · p99 47 ms · 61% CPU | 2,499 · p99 75 ms · 80% | 2,488 · p99 162 ms · 45% |
+| 3,000 | **2,999** · p99 39 ms · 56% | **2,991** · p99 98 ms · 87% | **2,457 (collapsed)** · p50 524 ms · 99% |
+
+The ranking is the same as above. With Laravel's settings, Go prepares every query (about 24,000 `PREPARE`s during
+warm-up), which costs MySQL more CPU (41–45% vs 26–32%). Go still holds 3,000 RPS.
 
 ### Why AdonisJS + Kysely collapses
 
@@ -114,6 +129,7 @@ docker build -t bench/laravel-rust  -f local/docker/laravel-rust.Dockerfile  lar
 cd local
 REPEATS=3 WARM=0  ./sweep9.sh "2000 2500 3000 3500" 60s   # cold start at each rate
 REPEATS=2 WARM=15 ./sweep9.sh "3000 3500" 60s             # 15 s ramp, then 1 min measured
+REPEATS=1 WARM=0  ./sweep10.sh "2500 3000" 60s            # Laravel's own settings (Go: pool 40, plain DATABASE_URL)
 python3 stall_report.py results/<sweep-dir>                # per-request stalls from the nginx log
 ```
 
@@ -122,11 +138,13 @@ python3 stall_report.py results/<sweep-dir>                # per-request stalls 
 | `local/run.sh`, `local/analyze.py` | Published 20-minute ramp, scored like upstream |
 | `local/sweep3.sh`, `local/sweep4.sh` | M4 laptop fixed-rate sweeps (10 cores) |
 | `local/sweep6.sh`, `local/sweep8.sh`, `local/sweep9.sh` | instabox 4-vCPU sweeps (`sweep9` = final: fd limits, optional ramp, connection sampler) |
+| `local/sweep10.sh` | `sweep9` with Laravel's README settings for Laravel Go (pool 40, no `interpolateParams`) |
 | `local/fixed.js`, `local/fixed-ramp.js` | k6 fixed-rate scripts (same mix and checks as `k6/benchmark.js`) |
 
-In ramped runs the drop column of the reports reads 0 (k6 doesn't tag those drops by phase). Judge those runs by
-successful RPS.
+For runs made with `fixed-ramp.js` (`sweep7`–`sweep10`, ramped or not), the drop column of the reports reads 0,
+because k6 doesn't tag those drops by phase. Judge those runs by successful RPS.
 
 Instabox results: [`local/results/instabox/`](local/results/instabox). `sweep-box2-*` is the 3-repeat sweep,
-`sweep-ramp-*` the ramp runs, `sweep-final-*` the confirmation run and `sweep-exp-*` the collapse diagnostics.
+`sweep-ramp-*` the ramp runs, `sweep-final-*` the confirmation run, `sweep-upstream-*` the run with Laravel's settings
+and `sweep-exp-*` the collapse diagnostics.
 `sweep-box-*` is an early run invalidated by the nginx fd limit.
