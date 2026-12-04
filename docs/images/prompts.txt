@@ -1,0 +1,90 @@
+IMAGE 1
+
+Use case: infographic-diagram.
+Create one polished, publication-quality landscape benchmark infographic, approximately 1536x1024. This is the first of a three-image editorial series about Laravel Rust vs Laravel Go vs AdonisJS + Kysely. A restrained engineering magazine aesthetic: warm ivory paper, black typography, orange-red for Laravel Rust, saturated blue for Laravel Go, purple for AdonisJS + Kysely. Oversized crisp numerical typography, strong Swiss grid, generous margins, subtle paper texture, beautifully typeset. No mascots or invented logos. All text must be perfectly readable.
+
+Main title, large: "ONE vCPU. THREE CEILINGS."
+Subtitle: "Observed throughput limits on an AMD EPYC VM"
+Small header: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+
+Main graphic: three horizontal bars starting at exactly the same baseline, a clean proportional horizontal bar comparison of throughput (scale starts at zero). Rust orange length 3250 units, Go blue length 3000 units, Adonis purple length 2500 units. Do not invent extra tick values or percentage gains. Place each full stack name clearly above its bar, and an enormous value at the bar endpoint:
+"Laravel Rust" — "3,250 RPS" — small annotation "Held in 3 of 3 ceiling runs"
+"Laravel Go" — "~3,000 RPS" — small annotation "Failed at 3,250 RPS"
+"AdonisJS + Kysely" — "~2,500 RPS" — small annotation "Collapsed in all runs at 3,000 RPS"
+
+A separate understated callout across the bottom: "At the published 2,000 RPS ramp cap, all three effectively tie."
+Footer exactly: "1 vCPU per app • 1-minute fixed-rate tests • Same MySQL data and request mix"
+Second footer line exactly: "Observed limits, not guarantees: near-limit runs vary. One AMD EPYC VM; hardware changes the ranking."
+Tiny source: "Source: README.md"
+
+Accuracy constraints: These are observed ceilings from README.md, NOT guaranteed sustained maxima. Keep the tilde approximations for Go and Adonis. Rust held 3,250 in 3/3 vegeta ceiling runs. Do not label 2,500 universally stable for Adonis. Adonis collapsed in all runs at 3,000. The ramp tie statement refers only to the published ramp. Do not draw error bars or invent measurements. Use precisely the supplied numbers and words. This must feel like a designed standalone research poster, not a dashboard screenshot.
+
+
+IMAGE 2
+
+Use case: infographic-diagram.
+Generate a standalone landscape editorial benchmark poster, 1536x1024. Second image of a consistent research series. Warm ivory paper texture, bold black elegant newspaper serif headings with readable supporting text, orange-red for Laravel Rust, saturated cobalt blue for Laravel Go, purple for AdonisJS + Kysely. Precisely aligned grid, plenty of white space, premium printed data journalism. No invented logos or mascots. Make text large, crisp, accurate.
+
+Top small eyebrow: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Huge heading across upper portion: "3,000 RPS IS THE STRESS TEST."
+Subtitle: "One vCPU per app. One minute per run. Repeat runs matter."
+
+Central composition is three equal-width columns separated by fine black vertical rules. Each column has the full framework name clearly at the top. Below each name is a huge fraction and explicit outcome label, then a short supporting statistic. Use the fractions as typography, NOT pie charts or countable objects.
+Left:
+"Laravel Rust"
+"10/11"
+"runs held"
+"~56% CPU when holding"
+Center:
+"Laravel Go"
+"7/9"
+"runs held"
+"80–91% CPU when holding"
+Right:
+"AdonisJS + Kysely"
+"11/11"
+"runs collapsed"
+"~2,200–2,600 successful RPS"
+
+Use orange-red accent for Rust, blue for Go, purple for Adonis; in the Adonis column place a small clear black label "COLLAPSED" beside the huge fraction so nobody mistakes it for a positive success count. No green checks. No percentage success rates or other derived numbers.
+
+Lower portion has a beautifully typeset boxed definition:
+"What counts as holding?"
+"0 errors • 0 drops • ≥99% of offered rate • p99 <250 ms"
+
+A single small bottom note: "Totals summarize the README's repeated 3,000 RPS tests; run counts differ by app."
+Footer: "1 vCPU per app • AMD EPYC VM • Source: README.md"
+Final small line: "Near the limit, the same test can hold in one run and collapse in the next."
+
+Accuracy requirements: the counts 10/11, 7/9, 11/11 must match exactly. The first two count runs that HELD, the last counts runs that COLLAPSED. Do not mix denominator counts or invent a common sample size. CPU numbers refer to healthy runs, not the collapsed phase. Do not add other numerical claims. Make this feel designed, editorial, visually bold and highly readable.
+
+
+IMAGE 3
+
+Use case: infographic-diagram.
+Create a single beautiful landscape research infographic, approximately 1536x1024, third in an editorial benchmark poster series. Warm ivory paper background, tactile subtle grain, heavy black serif headline, crisp highly legible typography. Laravel Rust orange-red; Laravel Go cobalt blue. Fine black rules and plenty of negative space. Design like premium magazine data journalism. No invented logo, mascot or numerical values.
+
+Small top series line: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Large heading in two lines:
+"A HIGHER CEILING."
+"A HARDER FALL."
+Subtitle: "Rust held the highest rate. Go handled overload better."
+
+Main central chart area:
+Large black pill or clean strong header reading "4,000 RPS OFFERED"
+Small context under it: "Both apps collapsed. Both reached 100% app CPU."
+
+Below, two wide horizontal bars with a shared zero origin and the same full outlined track length representing 4,000 offered RPS. The orange-red Rust fill must occupy exactly about 56.8% of its outlined track; the blue Go fill must occupy exactly about 70.9% of its outlined track. These percentages guide the graphic ONLY, do not print percentages. Both tracks are identical width. The remaining track is plain ivory with a thin gray outline, no numerical annotations. Do not mark remaining space as errors or dropped requests.
+Above each bar put the framework label and its value:
+"Laravel Rust" — huge "2,273" plus "successful RPS"
+"Laravel Go" — huge "2,834" plus "successful RPS"
+Each framework's value must be prominently readable and correctly associated with that bar. Label the chart "Observed successful throughput" and at the shared origin use a tiny "0". At the right endpoint a tiny label "4,000 offered". Keep all elements cleanly aligned.
+
+Below the graph, a separate editorial takeaway in large text:
+"Peak capacity and overload behavior are different results."
+
+Footer: "1 vCPU per app • AMD EPYC VM • vegeta • 1-minute tests"
+Small scope note: "This panel compares Rust and Go only; AdonisJS + Kysely was not tested at 4,000 RPS in the reported ceiling table."
+Source: "Source: README.md"
+
+Accuracy constraints: 4,000 is OFFERED load; 2,273 and 2,834 are observed successful RPS, not offered loads, not theoretical ceilings. 100% CPU applies to BOTH apps here. Do not print derived percentage gains. Do not invent latency numbers or an Adonis value at 4,000. The sentence about highest rate refers to Rust's higher ceiling in the benchmark, while this chart explicitly measures overload. Render only the exact supplied numerical values and avoid generic decorations that resemble data. Make the graphic extremely readable with well-balanced layout.
