@@ -2,20 +2,23 @@ package bootstrap
 
 import (
 	laravel "go.laravel.com"
+	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/mysql"
+	"go.laravel.com/routing"
 
-	"app/database/migrations"
-	"app/routes"
+	"chirper/database/migrations"
+	"chirper/handlers/chirps"
 )
 
-// API-only, like the Laravel Rust benchmark app: no web routes, sessions, or Inertia.
 func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
-			API:       routes.API,
-			APIPrefix: "/api/v1",
-			Health:    "/up",
+			Health: "/up",
+			API: func(route *routing.Router, _ *config.Config) {
+				route.Get("/v1/chirps", chirps.Index)
+				route.Get("/v1/chirps/{chirp}", chirps.Show)
+			},
 		},
 		Drivers:    []db.Driver{mysql.Driver},
 		Migrations: migrations.All,

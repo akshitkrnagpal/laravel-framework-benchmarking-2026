@@ -39,8 +39,10 @@ Everything below applies to all three apps equally.
 between tests, the app order rotates at every level, and each level is repeated 3 times. A test **holds** when it has
 0 errors, 0 drops, at least 99% of the offered rate, and p99 < 250 ms.
 
-The apps: [`laravel-rust/`](laravel-rust) and [`laravel-php/`](laravel-php) come from upstream. We added
-[`laravel-go/`](laravel-go) (Laravel Go v0.1.1) and [`adonis-kysely/`](adonis-kysely) (AdonisJS 7.7 API starter + Kysely + mysql2).
+The apps: [`laravel-rust/`](laravel-rust), [`laravel-php/`](laravel-php) and [`laravel-go/`](laravel-go) (Laravel Go v0.1.1)
+come from upstream. We added [`adonis-kysely/`](adonis-kysely) (AdonisJS 7.7 API starter + Kysely + mysql2).
+Upstream published its Laravel Go app after these runs, which used our own port. We checked that the official app returns
+byte-identical responses with the same queries (3 per feed page, 2 per detail), then switched to it.
 
 ## Results (instabox, 1-minute fixed rate)
 
@@ -97,7 +99,7 @@ Adonis **2,511 / 2,624 (collapsed)**.
 - One machine, 4 vCPUs. k6 tops out around 3,500 RPS on its 2 cores, so Rust's ceiling here is unknown.
 - 1-minute tests with 3 repeats per level. That's enough to show the ordering, not exact capacity.
 - A local nginx stands in for Laravel Cloud's edge, and MySQL runs on the same host. Absolute numbers will differ in the cloud.
-- AdonisJS + Kysely and Laravel Go are our own ports of the Chirper app. Check them before you trust the comparison.
+- AdonisJS + Kysely is our own port of the Chirper app. Check it before you trust the comparison.
 
 ## Reproduce
 

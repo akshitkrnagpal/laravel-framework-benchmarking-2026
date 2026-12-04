@@ -3,7 +3,7 @@ package main
 import (
 	laravel "go.laravel.com"
 
-	"app/bootstrap"
+	"chirper/bootstrap"
 )
 
 func main() {
