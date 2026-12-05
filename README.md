@@ -2,26 +2,34 @@
 
 ## TL;DR
 
-**On one vCPU, AdonisJS + Kysely breaks first, Laravel Go second, and Laravel Rust last.** Up to the benchmark's
-2,000 RPS cap all three tie, so the viral "Adonis 1,991 vs Rust 1,790 RPS" gap is noise, not a ranking.
+**On one vCPU, our AdonisJS + Kysely port breaks first, Laravel Go second, and Laravel Rust last.** On the
+benchmark's published 1 → 2,000 RPS ramp all three tie (on an M4 laptop), so the viral "Adonis 1,991 vs Rust 1,790 RPS"
+gap is noise, not a ranking. The rest of the table comes from a 4-vCPU AMD EPYC VM.
 
 | | Laravel Rust | Laravel Go | AdonisJS + Kysely |
 |---|---|---|---|
-| Published ramp, 1 → 2,000 RPS | ~1,990, no errors | ~1,991, no errors | ~1,990, no errors |
-| 3,000 RPS for 1 minute | **holds** in 10 of 11 runs, ~56% CPU | **holds** in 7 of 9 runs, 80–91% CPU | **collapses** in 11 of 11 runs, to ~2,200–2,600 RPS |
-| Highest rate it holds | **3,250** (3 of 3 runs; fails 3,500 in 2 of 2) | **~3,000** (fails 3,250) | **~2,500** |
-| Past its limit | falls to ~2,500 RPS, ~2,270 at 4,000 offered | levels off at ~2,850 RPS | falls to ~2,200–2,600 RPS |
+| Published ramp, 1 → 2,000 RPS (M4 laptop) | ~1,990, no errors | ~1,991, no errors | ~1,990, no errors |
+| 3,000 RPS for 1 minute | **holds** in 10 of 10 runs, 55–59% CPU | **holds** in 7 of 9 runs, 80–90% CPU | **collapses** in 8 of 8 runs, to ~2,200–2,600 RPS |
+| Highest rate it holds (vegeta) | **3,250** (3 of 3 runs; fails 3,500 in 2 of 2) | **~3,000** (fails 3,250) | **~2,500** (5 of 6 runs; collapsed once) |
+| Past its limit | falls to ~2,500 RPS, 2,273 at 4,000 offered (p99 0.80 s) | levels off at ~2,850 RPS (p99 ~1.5 s) | falls to ~2,200–2,600 RPS |
 
-- **All three tip over the same way.** Near its limit, a short burst or stall leaves ~1,500 requests queued. The
-  app then runs at 100% CPU, serves *less* than it did before, and doesn't recover within the test
-  ([details](#why-the-apps-collapse-past-their-limit)). Adonis does this at 3,000 RPS even though it has spare CPU there.
-- **Rust has the highest ceiling, but Go handles overload better.** Past its limit, Go levels off at ~2,850 RPS,
-  while Rust drops below that.
+A test **holds** when it has 0 errors, serves at least 99% of the offered rate, and keeps p99 under 250 ms
+([method](#setup-and-constraints)). Go's 7 of 9 mixes our earlier Go port (6 runs) and the official Laravel Go app (3 runs).
+
+- **All three end up the same way past their limit.** Requests in flight climb to the load generator's 1,500 cap, the
+  app runs at 100% CPU, serves *less* than it did before, and doesn't recover within the test
+  ([details](#why-the-apps-collapse-past-their-limit)). For Adonis a single ~100 ms stall is enough, even though it has
+  spare CPU at 3,000 RPS. For Rust and Go we didn't find the trigger.
+- **Rust has the highest ceiling, but past their limits Go serves more requests.** Go levels off at ~2,850 RPS while
+  Rust drops below that, though Rust keeps the lower p99 (0.80 s vs 1.53 s at 4,000 offered).
+- **Adonis uses the least CPU per request** when healthy (31–35% CPU at 2,000 RPS, vs 37–41% for Rust and 55–57% for Go),
+  but it is the first to tip over.
 - **The ranking holds with Laravel's own apps and settings,** including the official Laravel Go app.
-- **The result depends on the hardware.** On an Apple M4 laptop, Adonis got the furthest (~3,800 RPS) before it fell over.
-  The numbers above come from a quiet 4-vCPU AMD EPYC VM.
+- **The result depends on the setup.** On an Apple M4 laptop, Adonis held 3,500 RPS cleanly, more than Rust (~2,800) or
+  Go (~2,500) managed there. The laptop and VM runs differ in more than hardware (load generator, core layout, our Go
+  port), so treat the ranking as specific to this setup.
 
-![Observed ceilings: Rust 3,250 RPS, Go ~3,000, Adonis ~2,500](docs/images/benchmark-01-throughput-ceilings.png)
+![Highest rate each app held for 1 minute: Rust 3,250 RPS, Go ~3,000, Adonis ~2,500](docs/images/benchmark-01-throughput-ceilings.png)
 
 ## What we tested
 
@@ -44,27 +52,33 @@ The same setup applies to all three apps.
 | | |
 |---|---|
 | App | 1 vCPU (`--cpus 1`, pinned to its own core), 1 GiB, one process |
-| Database | MySQL 8.4 in Docker on the same box, 1 vCPU, same seed (10 authors / 200 chirps), pool of 20 per app |
+| Database | MySQL 8.4 in Docker on the same box, 1 vCPU, same seed (10 authors / 200 chirps), pool of 20 per app (Go: 40 in the Laravel-settings rerun) |
 | Edge | nginx with gzip + keep-alive in front of each app (a stand-in for Laravel Cloud's edge), with its own CPU |
 | Load | k6 2.3.0 with the repo's request mix (50% latest feed / 20% next / 10% previous / 20% detail), 200 preallocated / 1,500 max VUs, 5 s timeout. For the ceiling runs above 3,000 RPS: vegeta 12.12.0 with the same mix, timeout and in-flight cap ([why](#where-each-app-breaks-vegeta)) |
 | Responses | Byte-identical across apps (12,200 B feed page / 222 B detail), 3 queries per feed page, 2 per detail |
 | Fairness fixes | Go uses `interpolateParams=true` (1 round trip per query, like the others), except in the Laravel-settings rerun; every container gets `nofile=65536` |
-| Hardware | instabox VM, 4 vCPU AMD EPYC (KVM), 8 GiB, CPU steal ~1% on average (logged in the last run). Cores: load generator 0–1, MySQL + nginx 2, app 3 |
+| Hardware | instabox VM, 4 vCPU AMD EPYC (KVM), 8 GiB, CPU steal ~1% on average, 15% at peak (logged in the last run). Cores: load generator 0–1, MySQL + nginx 2, app 3 |
 
 **Method:** each test runs a constant arrival rate for 1 minute after a 20 s warm-up at 500 RPS. There's a 20 s
 cool-down between tests, and with k6 the app order rotates at every level and each level is repeated 3 times. A test
-**holds** when it has 0 errors, 0 drops, at least 99% of the offered rate, and a p99 under 250 ms.
+**holds** when it has 0 errors, serves at least 99% of the offered rate, and keeps p99 under 250 ms.
+
+k6 also reports *drops*: requests it couldn't start on time. We list them but don't fail a run on them. k6 splits its
+VUs per scenario (20 for "previous page"), so one short stall turns into dozens of drops
+([details](#things-that-skewed-early-runs-and-how-we-fixed-them)), and `fixed-ramp.js`, used in the later runs, doesn't
+report them for the measured minute alone. vegeta has no equivalent. Earlier versions of this README listed "0 drops" in the rule but didn't apply it consistently.
 
 ## Results
 
-Each cell shows successful RPS, p99 latency and app CPU. Errors were 0 everywhere.
+Each cell shows the verdict over 3 runs, p99 latency, app CPU and any k6 drops. Errors were 0 everywhere except
+where noted.
 
 | Offered | Laravel Rust | Laravel Go | AdonisJS + Kysely |
 |---|---|---|---|
-| 2,000 | holds 3/3 · p99 14–18 ms · 37–41% | holds 3/3 · p99 16–22 ms · 56% | holds 2/3 (59 drops once) · p99 22–35 ms · 31–35% |
-| 2,500 | holds 3/3 · p99 17–32 ms · 46–49% | holds 2/3 (17 drops once) · p99 26–32 ms · 69% | 103–158 drops every run · p99 43–49 ms · 39% |
-| 3,000 | **3,000 in 3/3** · p99 24–40 ms · 56–59% | 3,000 / 2,998 / 2,910 · 80–91% | **collapsed 3/3:** ~2,460–2,520 · p50 ~520 ms · 99–100% |
-| 3,500 | not valid: k6 hit its own CPU limit | ~2,800–3,050, overloaded · 100% | ~2,450, overloaded · 99% |
+| 2,000 | holds 3/3 · p99 14–18 ms · 37–41% | holds 3/3 · p99 16–22 ms · 55–57% | holds 3/3 · p99 22–35 ms · 31–35% · 59 drops once |
+| 2,500 | holds 3/3 · p99 17–32 ms · 46–49% | holds 3/3 · p99 26–32 ms · 68–69% · 17 drops once | holds 3/3 · p99 43–49 ms · 39% · 103–158 drops every run |
+| 3,000 | **holds 3/3** · p99 24–40 ms · 56–59% · 7 and 33 drops in two runs | holds 2/3 (3,000 / 2,998 / 2,910) · 80–91% | **collapsed 3/3:** ~2,460–2,520 · p50 ~520 ms · 99–100% |
+| 3,500 | holds 1/3 (3,499 RPS, p99 40 ms) while k6 was near its own CPU limit; 97 and 1,711 errors in the others | ~2,800–3,050, overloaded · 97–100% | ~2,450, overloaded · 98–100% |
 
 **Other runs at 3,000 RPS** (successful RPS) all point the same way:
 
@@ -77,7 +91,11 @@ Each cell shows successful RPS, p99 latency and app CPU. Errors were 0 everywher
 With Laravel's settings, Go prepares every query (~24,000 `PREPARE`s during warm-up). That raises MySQL CPU to 41–45%,
 up from 26–32%, but Go still holds 3,000 RPS. At 2,500 RPS in that run, all three held (Adonis p99 162 ms).
 
-![3,000 RPS across repeat runs: Rust held 10 of 11, Go 7 of 9, Adonis collapsed in 11 of 11](docs/images/benchmark-02-3000-rps-repeat-runs.png)
+Across every 1-minute run at 3,000 RPS (the 3 above, the 4 in this table, and the vegeta runs below), **Rust held 10 of
+10, Go held 7 of 9, and Adonis collapsed in 8 of 8** (2,204–2,624 RPS). Adonis also collapsed at 3,000 in three tuning
+experiments that aren't counted here: nginx keep-alive 512 and 4,096, and a DB pool of 100 (2,117–2,791 RPS).
+
+![3,000 RPS across repeat runs: Rust held 10 of 10, Go 7 of 9, Adonis collapsed in 8 of 8](docs/images/benchmark-02-3000-rps-repeat-runs.png)
 
 ### Where each app breaks (vegeta)
 
@@ -93,16 +111,20 @@ Each cell shows successful RPS, p99 latency and app CPU (cold start, 1 minute pe
 | Offered | Laravel Rust | Laravel Go | AdonisJS + Kysely |
 |---|---|---|---|
 | 2,500 | | | holds 1/2 · p99 31 ms · 39%; once **collapsed** in the first second → 2,189 |
-| 3,000 | holds 3/4 · p99 3–8 ms · 55–58%; once **collapsed** after 36 s → 2,808 | holds 1/2 · p99 8 ms · 81%; once **collapsed** in the first second → 2,781 | **collapsed** → 2,204 · 99% |
+| 3,000 | holds 3/3 · p99 3–8 ms · 55–58% | holds 1/2 · p99 8 ms · 81%; once **collapsed** in the first second → 2,781 | **collapsed** → 2,204 · 99% |
 | 3,250 | **holds 3/3** · p99 2–8 ms · 60–61% | **collapsed** → 2,852 · 100% | |
 | 3,500 | **collapsed 2/2** → 2,533 / 2,516 · 100% | **collapsed** → 2,850 · 100% | |
 | 4,000 | **collapsed** → 2,273 · 100% | **collapsed** → 2,834 · 100% | |
 
 The jump is abrupt: Rust uses 60% CPU at 3,250 RPS, but at 3,500 it's at 100% within a second and serving only
-~2,500. We also tried a warm step-up (3,000 → 3,250 → 3,500 → 3,750 with no cool-down), but Rust collapsed during the
-first step, so that run can't tell us whether warming up helps.
+~2,500. We also tried a warm step-up (3,000 → 3,250 → 3,500 → 3,750, 45 s per step with no cool-down), but Rust
+collapsed 36 s into the first step (2,808 RPS over the step), so that run can't tell us whether warming up helps. It
+isn't counted in the 1-minute tallies above.
 
-![At 4,000 RPS offered, Rust serves 2,273 RPS and Go 2,834](docs/images/benchmark-03-overload-throughput.png)
+Past their limits, Go serves more requests than Rust, but Rust's p99 stays lower: at 4,000 offered, Go served 2,834 RPS
+with a p99 of 1.53 s, and Rust 2,273 RPS with 0.80 s. Each is a single run.
+
+![At 4,000 RPS offered, Rust serves 2,273 RPS (p99 0.80 s) and Go 2,834 (p99 1.53 s)](docs/images/benchmark-03-overload-throughput.png)
 
 ### Why the apps collapse past their limit
 
@@ -141,7 +163,8 @@ All three show the same pattern. Adonis is the one we dug into.
 
 - **Published ramp, reproduced** (1 → 2,000 RPS, 20 min, best zero-failure 10 s window): Rust **1,990**, Adonis **1,990**,
   Go **1,991** (peak app CPU 54% / 74% / 86%), Laravel PHP (Octane) **146**.
-- **Fixed rate on pinned cores:** Go saturated at ~2,500 RPS, Rust at ~2,800 (one runtime thread at 100%), Adonis at ~3,500–3,800.
+- **Fixed rate on pinned cores:** Go saturated at ~2,500 RPS, Rust at ~2,800 (one runtime thread at 100%). Adonis held 3,500
+  (p99 11 ms); at 4,000 offered it served 3,807 RPS but was already failing (11,587 drops, p99 593 ms).
   Up to 3,000 RPS, repeat runs on a quiet laptop showed Rust and Adonis tied (p99 3–6 ms).
 - Results are in [`local/results/`](local/results). The M4 runs are noisier, so prefer the instabox numbers.
 
@@ -188,7 +211,8 @@ For runs made with `fixed-ramp.js` (`sweep7`–`sweep10`, ramped or not), the dr
 because k6 doesn't tag those drops by phase. Judge those runs by successful RPS.
 
 The images in [`docs/images/`](docs/images) were made by Codex's image generation from this README, with no design
-direction; its prompts are in [`docs/images/prompts.txt`](docs/images/prompts.txt).
+direction. After a fact-check they were regenerated in the same style with corrected text, specified word for word;
+the prompts are in [`docs/images/prompts.txt`](docs/images/prompts.txt).
 
 Instabox results are in [`local/results/instabox/`](local/results/instabox):
 
