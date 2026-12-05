@@ -10,7 +10,7 @@ gap didn't reproduce there and isn't a ranking. The rest of the table comes from
 |---|---|---|---|
 | Published ramp, 1 → 2,000 RPS (M4 laptop) | ~1,990, no errors | ~1,991, no errors | ~1,990, no errors |
 | 3,000 RPS for 1 minute | **holds** in 10 of 10 runs, 55–59% CPU | **holds** in 7 of 9 runs, 80–90% CPU | **collapses** in 8 of 8 runs, to ~2,200–2,600 RPS |
-| Highest rate it holds (vegeta) | **3,250** (3 of 3 runs; fails 3,500 in 2 of 2) | **~3,000** (fails 3,250) | **~2,500** (5 of 6 runs; collapsed once) |
+| Highest rate it holds (vegeta) | **3,250** (3 of 3 vegeta runs; fails 3,500 in 2 of 2) | **~3,000** (fails 3,250; held 3,000 in 1 of 2 vegeta runs, 7 of 9 overall) | **~2,500** (held in 1 of 2 vegeta runs, 5 of 6 overall) |
 | Past its limit | falls to ~2,500 RPS, 2,273 at 4,000 offered (p99 0.80 s) | levels off at ~2,850 RPS (p99 ~1.5 s) | falls to ~2,200–2,600 RPS |
 
 A test **holds** when it has 0 errors, serves at least 99% of the offered rate, and keeps p99 under 250 ms
@@ -28,8 +28,8 @@ A test **holds** when it has 0 errors, serves at least 99% of the offered rate, 
   but it is the first to tip over.
 - **Laravel's own apps and settings give the same result at 3,000 RPS:** with the official Laravel Go app (pool 40,
   queries prepared), Rust and Go held 3,000 and Adonis collapsed. That rerun tested only 2,500 and 3,000 RPS.
-- **The result depends on the setup.** On an Apple M4 laptop, Adonis held 3,500 RPS cleanly, more than Rust (~2,800) or
-  Go (~2,500) managed there. The laptop and VM runs differ in more than hardware (load generator, core layout, our Go
+- **The result depends on the setup.** On an Apple M4 laptop, Adonis held 3,500 RPS, Rust held 3,000 but not 3,500, and
+  Go held 2,000 but not 2,500. The laptop and VM runs differ in more than hardware (load generator, core layout, our Go
   port), so treat the ranking as specific to this setup.
 
 ![Highest rate each app held for 1 minute: Rust 3,250 RPS, Go ~3,000, Adonis ~2,500](docs/images/benchmark-01-throughput-ceilings.png)
@@ -167,8 +167,8 @@ All three collapse past their limit in a similar way. Adonis is the one we dug i
 
 - **Published ramp, reproduced** (1 → 2,000 RPS, 20 min, best zero-failure 10 s window): Rust **1,990**, Adonis **1,990**,
   Go **1,991** (peak app CPU 54% / 74% / 86%), Laravel PHP (Octane) **146**.
-- **Fixed rate on pinned cores:** Go saturated at ~2,500 RPS, Rust at ~2,800 (one runtime thread at 100%). Adonis held 3,500
-  (p99 11 ms); at 4,000 offered it served 3,807 RPS but was already failing (11,587 drops, p99 593 ms).
+- **Fixed rate on pinned cores:** Go held 2,000 but not 2,500 (it served ~2,300–2,550 RPS when offered more). Rust held 3,000 but at
+  3,500 served only ~2,800 (one runtime thread at 100%). Adonis held 3,500 in two runs (p99 11 ms and 45 ms); at 4,000 offered it served 3,807 RPS but was already failing (11,587 drops, p99 593 ms).
   Up to 3,000 RPS, repeat runs on a quiet laptop showed Rust and Adonis tied (p99 3–6 ms).
 - Results are in [`local/results/`](local/results). The M4 runs are noisier, so prefer the instabox numbers.
 

@@ -200,3 +200,37 @@ Use case: precise-object-edit.
 Edit this infographic while preserving ALL text exactly. Keep every letter and number, all colors, typography, paper texture, and the 1536x1024 canvas.
 Make just two visible changes: shorten the orange-red horizontal bar slightly at its right end, and shorten the blue horizontal bar very slightly at its right end. The purple bar stays unchanged.
 The three bars must have relative lengths 3250 : 3000 : 2500. Use the existing purple bar as the fixed reference: it is approximately 698 pixels long, from x=59 through x=756. Therefore the orange-red bar must be 907 pixels long, from x=59 through x=965, and the blue bar must be 837 pixels long, from x=59 through x=895. Restore cream paper background in the small areas to the right of these shortened bar endpoints. Do not move or change any text. Do not print any instructions or pixel values. ONLY modify these two bar right endpoints. Keep everything else identical to this image.
+
+
+===== CHART 1 FOOTER FIX (second fact-check) =====
+
+Use case: text-localization.
+Edit target: the attached benchmark infographic, ./ref/benchmark-01-throughput-ceilings.png.
+Edit this one existing image, preserving its exact composition, typography, paper texture, colors, bar lengths, rules, spacing, and all other content. Output exactly 1536x1024 pixels.
+
+Change ONLY footer line 1 below the bottom horizontal rule.
+Replace:
+"1 vCPU per app • 1-minute constant-rate tests • Ceilings measured with vegeta"
+with exactly:
+"1 vCPU per app • 1-minute constant-rate tests • Ceilings from vegeta; run counts include k6 and vegeta runs"
+
+Keep that new footer on one line in the same position, matching the existing serif font and black ink; reduce only this line's font size slightly if necessary to fit within the existing margins. Preserve everything else unchanged. Do not redesign, rephrase, add, omit, or move any other elements.
+
+All other text must remain exactly:
+Small header: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Title: "ONE vCPU. THREE CEILINGS."
+Subtitle: "Highest rate each app held for 1 minute • 4-vCPU AMD EPYC VM"
+First bar label: "Laravel Rust"
+First value: "3,250 RPS"
+First note: "Held 3 of 3 runs • failed at 3,500"
+Second bar label: "Laravel Go"
+Second value: "~3,000 RPS"
+Second note: "Held 7 of 9 runs at 3,000 • failed at 3,250"
+Third bar label: "AdonisJS + Kysely (our port)"
+Third value: "~2,500 RPS"
+Third note: "Held 5 of 6 runs at 2,500 • collapsed in all 8 at 3,000"
+Callout: "On the published 1 → 2,000 RPS ramp (M4 laptop), all three tie at ~1,990."
+Footer line 2: "Held = 0 errors, ≥99% of offered rate, p99 < 250 ms. Observed limits, not guarantees; the ranking depends on the setup."
+Source: "Source: README.md"
+
+Keep the orange, blue, purple bars proportional to 3250 / 3000 / 2500, exactly as shown in the reference. The only content change is footer line 1.
