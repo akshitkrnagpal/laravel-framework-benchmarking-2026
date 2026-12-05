@@ -4,7 +4,7 @@
 
 **On one vCPU, our AdonisJS + Kysely port breaks first, Laravel Go second, and Laravel Rust last.** On the
 benchmark's published 1 → 2,000 RPS ramp all three tie (on an M4 laptop), so the viral "Adonis 1,991 vs Rust 1,790 RPS"
-gap is noise, not a ranking. The rest of the table comes from a 4-vCPU AMD EPYC VM.
+gap didn't reproduce there and isn't a ranking. The rest of the table comes from a 4-vCPU AMD EPYC VM.
 
 | | Laravel Rust | Laravel Go | AdonisJS + Kysely |
 |---|---|---|---|
@@ -16,15 +16,18 @@ gap is noise, not a ranking. The rest of the table comes from a 4-vCPU AMD EPYC 
 A test **holds** when it has 0 errors, serves at least 99% of the offered rate, and keeps p99 under 250 ms
 ([method](#setup-and-constraints)). Go's 7 of 9 mixes our earlier Go port (6 runs) and the official Laravel Go app (3 runs).
 
-- **All three end up the same way past their limit.** Requests in flight climb to the load generator's 1,500 cap, the
-  app runs at 100% CPU, serves *less* than it did before, and doesn't recover within the test
-  ([details](#why-the-apps-collapse-past-their-limit)). For Adonis a single ~100 ms stall is enough, even though it has
-  spare CPU at 3,000 RPS. For Rust and Go we didn't find the trigger.
-- **Rust has the highest ceiling, but past their limits Go serves more requests.** Go levels off at ~2,850 RPS while
-  Rust drops below that, though Rust keeps the lower p99 (0.80 s vs 1.53 s at 4,000 offered).
+- **Past their limits, the apps tend to collapse rather than slow down gradually.** In the vegeta overload runs, requests
+  in flight climb toward the load generator's 1,500 cap, the app runs at ~100% CPU, serves *less* than it did before,
+  and doesn't recover within the test ([details](#why-the-apps-collapse-past-their-limit)). In the Adonis runs we traced,
+  the collapse followed a ~100 ms stall, even though it had spare CPU at 3,000 RPS. Not every failed run looks like
+  this (Go's failed k6 run at 3,000 peaked at ~1,000 in flight and 91% CPU), and we didn't find the trigger for Rust or Go.
+- **Rust has the highest ceiling; in the vegeta overload runs Go served more requests.** Go levelled off at ~2,850 RPS
+  while Rust dropped below that, though Rust kept the lower p99 (0.80 s vs 1.53 s at 4,000 offered, one run each). With
+  k6 at 3,500, Rust served more than Go in all three runs.
 - **Adonis uses the least CPU per request** when healthy (31–35% CPU at 2,000 RPS, vs 37–41% for Rust and 55–57% for Go),
   but it is the first to tip over.
-- **The ranking holds with Laravel's own apps and settings,** including the official Laravel Go app.
+- **Laravel's own apps and settings give the same result at 3,000 RPS:** with the official Laravel Go app (pool 40,
+  queries prepared), Rust and Go held 3,000 and Adonis collapsed. That rerun tested only 2,500 and 3,000 RPS.
 - **The result depends on the setup.** On an Apple M4 laptop, Adonis held 3,500 RPS cleanly, more than Rust (~2,800) or
   Go (~2,500) managed there. The laptop and VM runs differ in more than hardware (load generator, core layout, our Go
   port), so treat the ranking as specific to this setup.
@@ -52,7 +55,7 @@ The same setup applies to all three apps.
 | | |
 |---|---|
 | App | 1 vCPU (`--cpus 1`, pinned to its own core), 1 GiB, one process |
-| Database | MySQL 8.4 in Docker on the same box, 1 vCPU, same seed (10 authors / 200 chirps), pool of 20 per app (Go: 40 in the Laravel-settings rerun) |
+| Database | MySQL 8.4 in Docker on the same box, 1 vCPU, same seed (10 authors / 200 chirps), pool of 20 per app (except Go: 40 in the Laravel-settings rerun) |
 | Edge | nginx with gzip + keep-alive in front of each app (a stand-in for Laravel Cloud's edge), with its own CPU |
 | Load | k6 2.3.0 with the repo's request mix (50% latest feed / 20% next / 10% previous / 20% detail), 200 preallocated / 1,500 max VUs, 5 s timeout. For the ceiling runs above 3,000 RPS: vegeta 12.12.0 with the same mix, timeout and in-flight cap ([why](#where-each-app-breaks-vegeta)) |
 | Responses | Byte-identical across apps (12,200 B feed page / 222 B detail), 3 queries per feed page, 2 per detail |
@@ -77,7 +80,7 @@ where noted.
 |---|---|---|---|
 | 2,000 | holds 3/3 · p99 14–18 ms · 37–41% | holds 3/3 · p99 16–22 ms · 55–57% | holds 3/3 · p99 22–35 ms · 31–35% · 59 drops once |
 | 2,500 | holds 3/3 · p99 17–32 ms · 46–49% | holds 3/3 · p99 26–32 ms · 68–69% · 17 drops once | holds 3/3 · p99 43–49 ms · 39% · 103–158 drops every run |
-| 3,000 | **holds 3/3** · p99 24–40 ms · 56–59% · 7 and 33 drops in two runs | holds 2/3 (3,000 / 2,998 / 2,910) · 80–91% | **collapsed 3/3:** ~2,460–2,520 · p50 ~520 ms · 99–100% |
+| 3,000 | **holds 3/3** · p99 24–40 ms · 56–59% · 7 and 33 drops in two runs | holds 2/3 (3,000 / 2,998 / 2,910) · 80–91% · 13 and 117 drops in the two that held | **collapsed 3/3:** ~2,460–2,520 · p50 ~520 ms · 99–100% |
 | 3,500 | holds 1/3 (3,499 RPS, p99 40 ms) while k6 was near its own CPU limit; 97 and 1,711 errors in the others | ~2,800–3,050, overloaded · 97–100% | ~2,450, overloaded · 98–100% |
 
 **Other runs at 3,000 RPS** (successful RPS) all point the same way:
@@ -91,7 +94,8 @@ where noted.
 With Laravel's settings, Go prepares every query (~24,000 `PREPARE`s during warm-up). That raises MySQL CPU to 41–45%,
 up from 26–32%, but Go still holds 3,000 RPS. At 2,500 RPS in that run, all three held (Adonis p99 162 ms).
 
-Across every 1-minute run at 3,000 RPS (the 3 above, the 4 in this table, and the vegeta runs below), **Rust held 10 of
+Across every 1-minute run at 3,000 RPS (the 3 above, the 4 in this table, and the vegeta runs below; the early sweep
+limited by nginx's 1,024 open files is excluded), **Rust held 10 of
 10, Go held 7 of 9, and Adonis collapsed in 8 of 8** (2,204–2,624 RPS). Adonis also collapsed at 3,000 in three tuning
 experiments that aren't counted here: nginx keep-alive 512 and 4,096, and a DB pool of 100 (2,117–2,791 RPS).
 
@@ -128,10 +132,10 @@ with a p99 of 1.53 s, and Rust 2,273 RPS with 0.80 s. Each is a single run.
 
 ### Why the apps collapse past their limit
 
-All three show the same pattern. Adonis is the one we dug into.
+All three collapse past their limit in a similar way. Adonis is the one we dug into.
 
 - **Adonis has spare CPU at 3,000 RPS.** After a ramp, it ran 3,000 RPS at ~47% CPU with a 1 ms median for 10–30 seconds.
-- **A single ~100 ms stall tips it over.** About 1,500 requests then pile up in flight. Node sits at 100% CPU, serves only
+- **In the runs we traced, the collapse followed a single ~100 ms stall.** About 1,500 requests then pile up in flight. Node sits at 100% CPU, serves only
   ~2,450 RPS, and doesn't recover within the test. Rust never held more than ~110 connections while it was healthy.
 - **The same stalls appear at lower rates.** At 2,000–2,500 RPS there's a 40–50 ms pause every 6–8 seconds, a pattern
   that fits V8 garbage collection. Those pauses cause the small drop counts.
