@@ -88,3 +88,115 @@ Small scope note: "This panel compares Rust and Go only; AdonisJS + Kysely was n
 Source: "Source: README.md"
 
 Accuracy constraints: 4,000 is OFFERED load; 2,273 and 2,834 are observed successful RPS, not offered loads, not theoretical ceilings. 100% CPU applies to BOTH apps here. Do not print derived percentage gains. Do not invent latency numbers or an Adonis value at 4,000. The sentence about highest rate refers to Rust's higher ceiling in the benchmark, while this chart explicitly measures overload. Render only the exact supplied numerical values and avoid generic decorations that resemble data. Make the graphic extremely readable with well-balanced layout.
+
+
+===== REGENERATED AFTER FACT-CHECK (same style, corrected text) =====
+
+Final image generation prompts
+
+benchmark-01-throughput-ceilings.png
+Use case: text-localization / infographic-diagram.
+Edit the provided reference infographic into a replacement benchmark panel. Preserve its visual style, landscape 1536x1024 size, cream lightly textured paper background, black heavy newspaper serif typography, italic serif small explanatory text, thin black rules, orange-red Rust bar, vivid blue Go bar, purple Adonis bar, and overall layout family. Replace ALL existing text with the exact copy below. Text must be crisp and fully legible, rendered verbatim, with no missing characters. No additional text, numbers, claims, axis ticks, percentages or watermark. Do not retain obsolete reference copy.
+
+Composition: small header at top and thin rule; large bold single-line main headline; italic subtitle. Three clearly separated horizontal bar rows from a common zero baseline. Bar lengths proportional to 3250 / 3000 / 2500. Allow enough width for the annotations: put names above bars, large RPS values to the right of their bars, and each small note in its own wide line below its bar so notes are not cramped. Use slightly shorter chart bars than the reference if necessary for text space. At bottom a pale peach callout rectangle, then rule and two footer lines plus tiny source. Keep comfortable margins. Main headline can be slightly smaller than reference to fit. Footers may wrap for legibility.
+
+Exact copy, quotes delimit text and are not printed:
+Small header: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Title: "ONE vCPU. THREE CEILINGS."
+Subtitle: "Highest rate each app held for 1 minute · 4-vCPU AMD EPYC VM"
+First row name: "Laravel Rust"
+First row value: "3,250 RPS"
+First row note: "Held 3 of 3 runs · failed at 3,500"
+Second row name: "Laravel Go"
+Second row value: "~3,000 RPS"
+Second row note: "Held 7 of 9 runs at 3,000 · failed at 3,250"
+Third row name: "AdonisJS + Kysely (our port)"
+Third row value: "~2,500 RPS"
+Third row note: "Held 5 of 6 runs at 2,500 · collapsed in all 8 at 3,000"
+Bottom callout: "On the published 1 → 2,000 RPS ramp (M4 laptop), all three tie at ~1,990."
+Footer line 1: "1 vCPU per app • 1-minute constant-rate tests • Ceilings measured with vegeta"
+Footer line 2: "Held = 0 errors, ≥99% of offered rate, p99 < 250 ms. Observed limits, not guarantees; the ranking depends on the setup."
+Tiny source: "Source: README.md"
+
+Accuracy: lowercase v in vCPU. Preserve middle dot · versus bullet • as specified. Use actual right arrow →, greater-than-or-equal ≥, and less-than <. Preserve tilde ~ and all exact punctuation. Every specified word and number must appear exactly once in its assigned block.
+
+benchmark-02-3000-rps-repeat-runs.png
+Use case: text-localization / infographic-diagram.
+Edit the provided reference infographic into a replacement benchmark panel, landscape 1536x1024. Preserve its cream lightly textured paper background, black heavy newspaper serif typography, thin black rules, orange-red Laravel Rust, vivid blue Laravel Go, purple AdonisJS + Kysely, and three-column layout family. Replace ALL reference text with the exact copy below, removing obsolete reference copy. Text must be crisp, fully readable, spelled exactly. No added text, claims, numbers, axis ticks, percentages or watermark.
+
+Composition: small top header and rule, large bold main headline, subtitle. Three columns separated by thin vertical black rules. Each has its app name, very large coloured fraction, coloured outcome label below, and black supporting line. For third app, wrap "(our port)" as part of the app name if needed. Place a small black rectangular white-letter "COLLAPSED" tag beside the third fraction, keeping the fraction fully legible and distinct from success counts. Lower region has a thin black outlined definition box, small italic methodology note, footer separated by a rule, and final small sentence. Adjust text sizes and spacing so everything fits cleanly.
+
+Exact copy (quotation marks delimit text and are not printed):
+Small header: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Title: "3,000 RPS IS THE STRESS TEST."
+Subtitle: "One vCPU per app. One minute per run. Repeat runs matter."
+Column 1 name: "Laravel Rust"
+Column 1 fraction: "10/10"
+Column 1 outcome: "runs held"
+Column 1 support: "55–59% CPU when holding"
+Column 2 name: "Laravel Go"
+Column 2 fraction: "7/9"
+Column 2 outcome: "runs held"
+Column 2 support: "80–90% CPU when holding"
+Column 3 name: "AdonisJS + Kysely (our port)"
+Column 3 fraction: "8/8"
+Column 3 tag: "COLLAPSED"
+Column 3 outcome: "runs collapsed"
+Column 3 support: "~2,200–2,600 successful RPS"
+Box heading: "What counts as holding?"
+Box definition: "0 errors • ≥99% of offered rate • p99 < 250 ms"
+Small note: "Runs: k6 and vegeta, cold start and after a ramp. Go: our port in 6 runs, the official app in 3."
+Footer: "1 vCPU per app • AMD EPYC VM • Source: README.md"
+Final small line: "Near the limit, the same test can hold in one run and collapse in the next."
+
+Accuracy: preserve lowercase v in vCPU, exact en dashes – in ranges, tilde ~, bullet •, ≥, and <. Every specified block must be present, with no other text.
+
+benchmark-03-overload-throughput.png
+Use case: text-localization / infographic-diagram.
+Edit the provided reference into a replacement benchmark infographic, landscape 1536x1024. Preserve its cream lightly textured paper background, black bold newspaper serif typography, italic serif explanatory notes, thin black rules, orange-red Rust bar, vivid blue Go bar, black rounded pill, and overall layout family. Replace ALL text with the exact copy below; no obsolete copy may remain. Text must be crisp, fully readable, spelled exactly. Do not add any text, claims, numbers, percentages, watermark or intermediate axis ticks.
+
+Composition: small top header with rule, large headline (can wrap into two lines for legibility), subtitle. Black pill with white lettering, then one short line beneath. Horizontal two-row throughput bar chart: common zero origin, equal-length outlined tracks representing 4,000 offered, Rust filled orange-red to 2273/4000 of track and Go filled blue to 2834/4000 of track. Show the app names, successful RPS values, and p99 values clearly beside their respective bars. Endpoints only on axis: "0" and "4,000 offered"; no extra chart heading or ticks. Lower statement and footer separated by rules, footnote and tiny source. Fit all text within comfortable margins. Do not use reference's obsolete headline or claims.
+
+Exact copy (quotation marks delimit text and are not printed):
+Small header: "Laravel Rust vs Laravel Go vs AdonisJS + Kysely"
+Title: "PEAK CAPACITY ≠ OVERLOAD BEHAVIOR."
+Subtitle: "Rust held the highest rate. Past their limits, Go served more requests; Rust kept a lower p99."
+Pill label: "4,000 RPS OFFERED"
+Line under pill: "One run each. Both apps at ~100% app CPU."
+First row name: "Laravel Rust"
+First row value: "2,273 successful RPS"
+First row latency: "p99 0.80 s"
+Second row name: "Laravel Go"
+Second row value: "2,834 successful RPS"
+Second row latency: "p99 1.53 s"
+Chart scale endpoints: "0" and "4,000 offered"
+Bottom line: "Past the limit, all three apps served less than before and did not recover within the test."
+Footer: "1 vCPU per app • AMD EPYC VM • vegeta • 1-minute tests"
+Footnote: "AdonisJS + Kysely was not run at 4,000 RPS."
+Tiny source: "Source: README.md"
+
+Accuracy: preserve not-equal sign ≠, lowercase v in vCPU, tilde ~, bullet •, all punctuation and exact decimals. Every specified block must appear exactly once.
+
+Final revision prompt: benchmark-01-throughput-ceilings.png
+Use case: precise-object-edit.
+Edit target: the provided newly generated benchmark infographic. Keep all existing text, numbers, punctuation, fonts, colors, paper texture, positioning, and layout exactly unchanged. Every piece of text is correct already. Maintain exact 1536x1024 image size.
+
+Only correct the right endpoints of the blue and purple solid rectangular bars to make their lengths mathematically proportional to the orange-red bar, using one shared zero baseline at x=59:
+Orange-red Laravel Rust bar: from x=59 to x=1001 (leave unchanged).
+Blue Laravel Go bar: from x=59 to x=929, at the same existing y position and height. Extend it slightly rightward to x=929.
+Purple AdonisJS + Kysely bar: from x=59 to x=784, at the same existing y position and height. Extend it slightly rightward to x=784.
+These represent ratios 3250 : 3000 : 2500. These pixel positions and ratios are instructions only, never print them.
+Preserve all labels and notes exactly as in the input image, including the entire footers and callout. Do not alter anything else. No additional text or numbers.
+
+Final revision prompt: benchmark-03-overload-throughput.png
+Use case: precise-object-edit.
+Edit target: the provided newly generated overload benchmark infographic. Keep every existing text block, number, symbol, punctuation, font, texture, rule, colors and layout exactly unchanged. All text is already correct. Maintain 1536x1024 size.
+
+Only correct the filled bar lengths for accurate successful throughput on the offered-rate scale. Common zero origin is x=396 and offered-scale right endpoint is x=1472. Both outlined bar tracks remain exactly where they are. The orange-red Rust fill must extend from x=396 to x=1007 (56.825% of the full track). The blue Go fill must extend from x=396 to x=1158 (70.85% of the full track). Keep their existing heights and y positions. Extend both colored fills slightly rightward to these endpoints. These pixel positions and percentages are instructions only; NEVER print them in the infographic.
+Do not alter any text, chart labels, axis endpoints, or other elements. The existing "2,273 successful RPS", "p99 0.80 s", "2,834 successful RPS", "p99 1.53 s" and all the other existing text must remain exactly unchanged. No additional text or numbers.
+
+Final revision prompt: benchmark-01-throughput-ceilings.png
+Use case: precise-object-edit.
+Edit this infographic while preserving ALL text exactly. Keep every letter and number, all colors, typography, paper texture, and the 1536x1024 canvas.
+Make just two visible changes: shorten the orange-red horizontal bar slightly at its right end, and shorten the blue horizontal bar very slightly at its right end. The purple bar stays unchanged.
+The three bars must have relative lengths 3250 : 3000 : 2500. Use the existing purple bar as the fixed reference: it is approximately 698 pixels long, from x=59 through x=756. Therefore the orange-red bar must be 907 pixels long, from x=59 through x=965, and the blue bar must be 837 pixels long, from x=59 through x=895. Restore cream paper background in the small areas to the right of these shortened bar endpoints. Do not move or change any text. Do not print any instructions or pixel values. ONLY modify these two bar right endpoints. Keep everything else identical to this image.
